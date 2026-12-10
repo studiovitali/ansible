@@ -1,0 +1,27 @@
+---
+compose_repo: ""
+compose_version: main
+
+## checkout location (defaults to /opt/<repo name>)
+compose_dir: "/opt/{{ compose_repo | basename | regex_replace('\\.git$', '') }}"
+
+## unix user that owns the checkout and runs compose (must already exist)
+compose_user: "{{ deployment_user }}"
+
+## entrypoint in the repo that runs `docker compose` for its stacks
+compose_script: .scripts/deploy.sh
+
+## optional unprivileged host user for container execution
+compose_manage_app_user: true
+compose_app_user: appuser
+compose_app_uid: 9999
+compose_app_gid: 9999
+
+## decrypt *.sops.env files in the checkout before deploying
+compose_sops: false
+compose_sops_version: v3.13.3
+compose_sops_arch: "{{ 'arm64' if ansible_facts['architecture'] in ['aarch64', 'arm64'] else 'amd64' }}"
+compose_sops_asset: "sops-{{ compose_sops_version }}.linux.{{ compose_sops_arch }}"
+compose_sops_release_url: "https://github.com/getsops/sops/releases/download/{{ compose_sops_version }}"
+compose_sops_checksums_url: "{{ compose_sops_release_url }}/sops-{{ compose_sops_version }}.checksums.txt"
+compose_sops_age_key: "{{ lookup('env', 'SOPS_AGE_KEY') }}"

@@ -1,0 +1,122 @@
+---
+- name: Look up the compose user
+  ansible.builtin.getent:
+    database: passwd
+    key: "{{ compose_user }}"
+  register: compose_getent
+  failed_when: false
+  check_mode: false
+
+- name: Require the compose user to exist
+  ansible.builtin.assert:
+    that: (compose_getent.ansible_facts | default({})).getent_passwd is defined
+    fail_msg: "User '{{ compose_user }}' does not exist. Enable users_setup_deployment or create the account first."
+    quiet: true
+
+- name: Ensure the compose parent directory exists
+  ansible.builtin.file:
+    path: "{{ compose_dir | dirname }}"
+    state: directory
+    owner: "{{ compose_user }}"
+    group: "{{ compose_user }}"
+    mode: "0755"
+  become: true
+
+- name: Ensure the compose user can access the Docker daemon
+  ansible.builtin.user:
+    name: "{{ compose_user }}"
+    groups: docker
+    append: true
+  become: true
+
+- name: Create app user for secure container execution
+  when: compose_manage_app_user | bool
+  become: true
+  block:
+    - name: Create app user group
+      ansible.builtin.group:
+        name: "{{ compose_app_user }}"
+        gid: "{{ compose_app_gid }}"
+        state: present
+
+    - name: Create app user
+      ansible.builtin.user:
+        name: "{{ compose_app_user }}"
+        uid: "{{ compose_app_uid }}"
+        group: "{{ compose_app_user }}"
+        system: true
+        shell: /usr/sbin/nologin
+        create_home: false
+        state: present
+
+- name: Checkout compose project
+  ansible.builtin.git:
+    repo: "{{ compose_repo }}"
+    dest: "{{ compose_dir }}"
+    version: "{{ compose_version }}"
+    force: true
+  become: true
+  become_user: "{{ compose_user }}"
+
+- name: Decrypt sops env files
+  when: compose_sops | bool
+  block:
+    - name: Ensure the sops age key is available
+      ansible.builtin.assert:
+        that: compose_sops_age_key | length > 0
+        fail_msg: "set SOPS_AGE_KEY in the controller environment (age private key)"
+        quiet: true
+
+    - name: Install pinned sops
+      ansible.builtin.get_url:
+        url: "{{ compose_sops_release_url }}/{{ compose_sops_asset }}"
+        dest: /usr/local/bin/sops
+        checksum: "sha256:{{ compose_sops_checksums_url }}"
+        owner: root
+        group: root
+        mode: "0755"
+      become: true
+
+    - name: Find encrypted env files
+      ansible.builtin.find:
+        paths: "{{ compose_dir }}"
+        patterns: "*.sops.env"
+        recurse: true
+      register: compose_sops_files
+      become: true
+
+    - name: Decrypt env files to siblings
+      ansible.builtin.shell: |
+        set -euo pipefail
+        src="{{ item.path }}"
+        dst="{{ item.path | replace('.sops.env', '.env') }}"
+        tmp="$(mktemp "$(dirname "$dst")/.decrypt.XXXXXX")"
+        sops --decrypt "$src" > "$tmp"
+        if [ -f "$dst" ] && cmp -s "$tmp" "$dst"; then
+          rm -f "$tmp"
+          echo unchanged
+        else
+          chmod 0600 "$tmp"
+          mv "$tmp" "$dst"
+          echo changed
+        fi
+      args:
+        executable: /bin/bash
+      loop: "{{ compose_sops_files.files }}"
+      loop_control:
+        label: "{{ item.path | basename }}"
+      environment:
+        SOPS_AGE_KEY: "{{ compose_sops_age_key }}"
+      register: compose_sops_decrypt
+      changed_when: "'changed' in compose_sops_decrypt.stdout"
+      become: true
+      become_user: "{{ compose_user }}"
+      no_log: true
+
+- name: Run compose deploy script
+  ansible.builtin.command:
+    cmd: "bash {{ compose_script }}"
+    chdir: "{{ compose_dir }}"
+  become: true
+  become_user: "{{ compose_user }}"
+  changed_when: true
