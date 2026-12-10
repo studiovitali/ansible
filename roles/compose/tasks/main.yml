@@ -1,18 +1,4 @@
 ---
-- name: Look up the compose user
-  ansible.builtin.getent:
-    database: passwd
-    key: "{{ compose_user }}"
-  register: compose_getent
-  failed_when: false
-  check_mode: false
-
-- name: Require the compose user to exist
-  ansible.builtin.assert:
-    that: (compose_getent.ansible_facts | default({})).getent_passwd is defined
-    fail_msg: "User '{{ compose_user }}' does not exist. Enable users_setup_deployment or create the account first."
-    quiet: true
-
 - name: Ensure the compose directory exists
   ansible.builtin.file:
     path: "{{ compose_dir }}"
@@ -20,13 +6,6 @@
     owner: "{{ compose_user }}"
     group: "{{ compose_user }}"
     mode: "0755"
-  become: true
-
-- name: Ensure the compose user can access the Docker daemon
-  ansible.builtin.user:
-    name: "{{ compose_user }}"
-    groups: docker
-    append: true
   become: true
 
 - name: Create app user for secure container execution
@@ -98,10 +77,20 @@
       become: true
       no_log: true
 
-- name: Run compose deploy script
-  ansible.builtin.command:
-    cmd: "bash {{ compose_script }}"
-    chdir: "{{ compose_dir }}"
+- name: Deploy compose stacks
+  community.docker.docker_compose_v2:
+    project_src: "{{ compose_dir }}/{{ item }}"
+    pull: always
+    remove_orphans: true
+    state: present
+  loop: "{{ compose_stacks }}"
+  loop_control:
+    label: "{{ item }}"
   become: true
   become_user: "{{ compose_user }}"
-  changed_when: true
+
+- name: Prune dangling images
+  ansible.builtin.command:
+    cmd: docker image prune -f
+  become: true
+  changed_when: false
