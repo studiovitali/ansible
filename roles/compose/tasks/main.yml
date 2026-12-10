@@ -13,9 +13,9 @@
     fail_msg: "User '{{ compose_user }}' does not exist. Enable users_setup_deployment or create the account first."
     quiet: true
 
-- name: Ensure the compose parent directory exists
+- name: Ensure the compose directory exists
   ansible.builtin.file:
-    path: "{{ compose_dir | dirname }}"
+    path: "{{ compose_dir }}"
     state: directory
     owner: "{{ compose_user }}"
     group: "{{ compose_user }}"
@@ -61,21 +61,11 @@
 - name: Decrypt sops env files
   when: compose_sops | bool
   block:
-    - name: Ensure the sops age key is available
+    - name: Ensure the sops age key is available on the controller
       ansible.builtin.assert:
         that: compose_sops_age_key | length > 0
-        fail_msg: "set SOPS_AGE_KEY in the controller environment (age private key)"
+        fail_msg: "set SOPS_AGE_KEY in the controller environment"
         quiet: true
-
-    - name: Install pinned sops
-      ansible.builtin.get_url:
-        url: "{{ compose_sops_release_url }}/{{ compose_sops_asset }}"
-        dest: /usr/local/bin/sops
-        checksum: "sha256:{{ compose_sops_checksums_url }}"
-        owner: root
-        group: root
-        mode: "0755"
-      become: true
 
     - name: Find encrypted env files
       ansible.builtin.find:
@@ -85,32 +75,27 @@
       register: compose_sops_files
       become: true
 
-    - name: Decrypt env files to siblings
-      ansible.builtin.shell: |
-        set -euo pipefail
-        src="{{ item.path }}"
-        dst="{{ item.path | replace('.sops.env', '.env') }}"
-        tmp="$(mktemp "$(dirname "$dst")/.decrypt.XXXXXX")"
-        sops --decrypt "$src" > "$tmp"
-        if [ -f "$dst" ] && cmp -s "$tmp" "$dst"; then
-          rm -f "$tmp"
-          echo unchanged
-        else
-          chmod 0600 "$tmp"
-          mv "$tmp" "$dst"
-          echo changed
-        fi
-      args:
-        executable: /bin/bash
+    - name: Read encrypted env files from the host
+      ansible.builtin.slurp:
+        src: "{{ item.path }}"
       loop: "{{ compose_sops_files.files }}"
       loop_control:
         label: "{{ item.path | basename }}"
-      environment:
-        SOPS_AGE_KEY: "{{ compose_sops_age_key }}"
-      register: compose_sops_decrypt
-      changed_when: "'changed' in compose_sops_decrypt.stdout"
+      register: compose_sops_encrypted
       become: true
-      become_user: "{{ compose_user }}"
+      no_log: true
+
+    - name: Decrypt env files on the controller and install them
+      ansible.builtin.copy:
+        dest: "{{ item.item.path | replace('.sops.env', '.env') }}"
+        content: "{{ item.content | b64decode | community.sops.decrypt(input_type='dotenv', output_type='dotenv', age_key=compose_sops_age_key) }}"
+        owner: "{{ compose_user }}"
+        group: "{{ compose_user }}"
+        mode: "0600"
+      loop: "{{ compose_sops_encrypted.results }}"
+      loop_control:
+        label: "{{ item.item.path | basename }}"
+      become: true
       no_log: true
 
 - name: Run compose deploy script
