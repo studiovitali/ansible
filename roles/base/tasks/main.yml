@@ -2,8 +2,7 @@
 - name: Set system timezone
   become: true
   community.general.timezone:
-    # name: "{{ base_timezone }}"
-    name: Europe/Zurich
+    name: "{{ base_timezone }}"
 
 - name: Fully upgrade system
   become: true
@@ -16,29 +15,12 @@
 - name: Install essential system utilities
   become: true
   ansible.builtin.apt:
-    # name: "{{ base_packages }}"
-    name:
-      - acl
-      - curl
-      - git
-      - htop
-      - rsync
-      - unzip
-      - unattended-upgrades
+    name: "{{ base_packages }}"
     state: present
     update_cache: true
-
-# - name: Enable unattended-upgrades
-#   ansible.builtin.copy:
-#     dest: /etc/apt/apt.conf.d/20auto-upgrades
-#     content: |
-#       APT::Periodic::Update-Package-Lists "1";
-#       APT::Periodic::Unattended-Upgrade "1";
-#     mode: "0644"
-#   when: ansible_facts['os_family'] == "Debian"
 
 - name: Check if reboot is required
   ansible.builtin.stat:
     path: /var/run/reboot-required
-  register: reboot_required_file
+  register: base_reboot_required_file
   changed_when: false

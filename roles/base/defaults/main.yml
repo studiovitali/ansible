@@ -1,9 +1,13 @@
 ---
 base_timezone: "Europe/Zurich"
 base_packages:
+  - acl
+  - ca-certificates
   - curl
   - git
   - htop
+  - openssh-server
+  - python3-debian
   - rsync
-  - unzip
+  - sudo
   - unattended-upgrades
