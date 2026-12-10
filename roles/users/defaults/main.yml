@@ -1,2 +1,6 @@
 ---
-sysadmin_user: "sysadmin"  # noqa: var-naming[no-role-prefix]
+sysadmin_user: "sysadmin"
+deployment_user: "deployment"
+
+users_setup_sysadmin: true
+users_setup_deployment: false
