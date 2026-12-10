@@ -1,4 +1,11 @@
 ---
+- name: Ensure OpenSSH server is installed
+  become: true
+  ansible.builtin.apt:
+    name: openssh-server
+    state: present
+    update_cache: true
+
 - name: Harden SSH configuration
   become: true
   block:

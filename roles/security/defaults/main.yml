@@ -1,2 +1,2 @@
 ---
-sshd_permit_root_login: prohibit-password
+security_sshd_permit_root_login: prohibit-password
