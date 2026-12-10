@@ -1,0 +1,16 @@
+---
+galaxy_info:
+  author: Studio Vitali
+  description: Applies the standard baseline for any host - system updates, admin users and SSH hardening.
+  license: MIT
+  min_ansible_version: "2.15"
+  platforms:
+    - name: Debian
+      versions:
+        - bookworm
+        - trixie
+
+dependencies:
+  - role: base
+  - role: users
+  - role: security
