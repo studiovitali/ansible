@@ -8,6 +8,7 @@
           - ca-certificates
           - curl
           - python3-debian ## needed for the deb822 module
+          - python3-requests ## needed by community.docker modules
         state: present
         update_cache: true
 

@@ -8,11 +8,11 @@ compose_dir: /opt/docker
 ## unix user that owns the checkout and runs compose. must already exist and be a member of the docker group (see `docker_users`)
 compose_user: "{{ deployment_user }}"
 
-## stacks to deploy, in order; each is a `<name>/compose.yaml` in the checkout. order matters on a fresh host: `traefik` creates the external `traefik` network the other stacks attach to.
-compose_stacks:
+## external docker networks to create before deploying, so stack order does not matter. the repo's stacks attach to these via `external: true`
+compose_networks:
   - traefik
-  - auth
-  - uptime
+
+## stacks are every `<name>/compose.yaml` in the checkout; shared bases live outside that convention (e.g. `_common/base.yaml`)
 
 ## optional unprivileged host user for container execution
 compose_manage_app_user: true

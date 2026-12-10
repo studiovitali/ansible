@@ -77,15 +77,35 @@
       become: true
       no_log: true
 
+- name: Ensure shared Docker networks exist
+  community.docker.docker_network:
+    name: "{{ item }}"
+    state: present
+  loop: "{{ compose_networks }}"
+  loop_control:
+    label: "{{ item }}"
+  become: true
+
+- name: Find compose stacks
+  ansible.builtin.find:
+    paths: "{{ compose_dir }}"
+    patterns:
+      - compose.yaml
+      - compose.yml
+    recurse: true
+    file_type: file
+  register: compose_stack_files
+  become: true
+
 - name: Deploy compose stacks
   community.docker.docker_compose_v2:
-    project_src: "{{ compose_dir }}/{{ item }}"
+    project_src: "{{ item }}"
     pull: always
     remove_orphans: true
     state: present
-  loop: "{{ compose_stacks }}"
+  loop: "{{ compose_stack_files.files | map(attribute='path') | map('dirname') | sort }}"
   loop_control:
-    label: "{{ item }}"
+    label: "{{ item | basename }}"
   become: true
   become_user: "{{ compose_user }}"
 
