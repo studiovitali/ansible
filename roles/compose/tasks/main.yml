@@ -1,4 +1,10 @@
 ---
+- name: Ensure a compose repository is configured
+  ansible.builtin.assert:
+    that: compose_repo | length > 0
+    fail_msg: "set compose_repo to the Git repository to deploy"
+    quiet: true
+
 - name: Ensure the compose directory exists
   ansible.builtin.file:
     path: "{{ compose_dir }}"

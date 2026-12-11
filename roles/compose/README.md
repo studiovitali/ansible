@@ -16,7 +16,7 @@ With `compose_sops` enabled, the role reads `*.sops.env` files from the host, de
 
 | Variable | Default |
 | --- | --- |
-| `compose_repo` | `""` (required) |
+| `compose_repo` | `""` |
 | `compose_version` | `main` |
 | `compose_dir` | `/opt/docker` |
 | `compose_user` | `{{ deployment_user }}` |
