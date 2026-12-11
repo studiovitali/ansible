@@ -12,8 +12,6 @@ compose_user: "{{ deployment_user }}"
 compose_networks:
   - traefik
 
-## stacks are every `<name>/compose.yaml` in the checkout; shared bases live outside that convention (e.g. `_common/base.yaml`)
-
 ## optional unprivileged host user for container execution
 compose_manage_app_user: true
 compose_app_user: appuser
