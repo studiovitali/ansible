@@ -32,7 +32,7 @@ users_accounts:
 | `shell` | system default | Login shell |
 | `create_home` | `true` | Create the home directory |
 | `system` | `false` | Create a system account |
-| `ssh_authorized_keys` | required unless absent | List of public keys |
+| `ssh_authorized_keys` | required unless absent | List of public keys; authoritative when non-empty |
 | `sudo_nopasswd` | `false` | Write a drop-in granting this user full passwordless sudo |
 
 ## Variables
@@ -41,4 +41,4 @@ users_accounts:
 | --- | --- |
 | `users_accounts` | `[]` |
 
-`sudo_nopasswd: true` adds `<name> ALL=(ALL) NOPASSWD: ALL` to `/etc/sudoers.d/user-nopasswd`, which grants full sudo without requiring membership in the `sudo` group. The file is rewritten each run, so a rule disappears when its entry sets `sudo_nopasswd: false` or `state: absent`, and the file is removed when no entry needs it. The role also removes the legacy group-wide `/etc/sudoers.d/sudo-nopasswd` drop-in. Keys are additive; existing keys not listed for a user are left in place.
+`sudo_nopasswd: true` adds `<name> ALL=(ALL) NOPASSWD: ALL` to `/etc/sudoers.d/user-nopasswd`, which grants full sudo without requiring membership in the `sudo` group. The file is rewritten each run, so a rule disappears when its entry sets `sudo_nopasswd: false` or `state: absent`, and the file is removed when no entry needs it. Keys are authoritative: for every account with a non-empty `ssh_authorized_keys` list, `authorized_key` runs with `exclusive: true`, so keys not listed are removed. Entries with no keys are skipped and their `authorized_keys` is left untouched.
