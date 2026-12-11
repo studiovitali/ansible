@@ -1,22 +1,6 @@
-# studiovitali.ansible
+# Studio Vitali Ansible Collection
 
-Opinionated roles to configure newly provisioned hosts. The collection targets Debian bookworm and trixie. All roles use `become`, so the connecting user needs passwordless sudo.
-
-## Install
-
-```yaml
-# requirements.yml
-collections:
-  - name: git+https://github.com/studiovitali/ansible.git
-    type: git
-    version: 0.2.0
-```
-
-```sh
-ansible-galaxy collection install -r requirements.yml
-```
-
-Requires ansible-core 2.15 or newer.
+Opinionated roles for provisioning and hardening Debian hosts: baseline configuration, user management, SSH hardening, Docker, and Compose deployments. Supports Debian bookworm and trixie.
 
 ## Roles
 
@@ -35,9 +19,24 @@ Dependencies are declared in each role's `meta/main.yml`: `security` and `compos
 - hosts: all
   roles:
     - studiovitali.ansible.common
-    - studiovitali.ansible.docker
     - studiovitali.ansible.compose
 ```
+
+## Install
+
+```yaml
+# requirements.yml
+collections:
+  - name: git+https://github.com/studiovitali/ansible.git
+    type: git
+    version: 0.2.0
+```
+
+```sh
+ansible-galaxy collection install -r requirements.yml
+```
+
+Requires ansible-core 2.15 or newer. Roles use `become`, so the connecting user needs passwordless sudo.
 
 ## Variables
 

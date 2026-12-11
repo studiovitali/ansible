@@ -4,7 +4,7 @@ readme: README.md
 version: 0.2.0
 authors:
   - Studio Vitali
-description: Studio Ansible collection containing common roles
+description: Opinionated roles for provisioning and hardening Debian hosts, including Docker and Compose deployments
 license:
   - MIT
 repository: https://github.com/studiovitali/ansible
