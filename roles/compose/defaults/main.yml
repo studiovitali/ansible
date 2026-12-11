@@ -1,0 +1,23 @@
+---
+compose_repo: ""
+compose_version: main
+
+## checkout location
+compose_dir: /opt/docker
+
+## unix user that owns the checkout and runs compose. must already exist and be a member of the docker group (see `docker_users`)
+compose_user: "{{ deployment_user }}"
+
+## external docker networks to create before deploying, so stack order does not matter. the repo's stacks attach to these via `external: true`
+compose_networks:
+  - traefik
+
+## optional unprivileged host user for container execution
+compose_manage_app_user: true
+compose_app_user: appuser
+compose_app_uid: 9999
+compose_app_gid: 9999
+
+## decrypt *.sops.env files on the controller before deploying. requires the `sops` binary and the community.sops collection on the controller
+compose_sops: false
+compose_sops_age_key: "{{ lookup('env', 'SOPS_AGE_KEY') }}"

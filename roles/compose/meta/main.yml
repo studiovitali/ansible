@@ -1,0 +1,15 @@
+---
+galaxy_info:
+  author: Studio Vitali
+  description: Deploys a docker compose project from git with optional sops decryption.
+  license: MIT
+  min_ansible_version: "2.15"
+  platforms:
+    - name: Debian
+      versions:
+        - bookworm
+        - trixie
+
+dependencies:
+  - role: users
+  - role: docker
