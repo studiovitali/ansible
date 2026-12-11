@@ -1,16 +1,44 @@
 # users
 
-Creates the sysadmin and deployment accounts, installs their SSH keys and grants passwordless sudo to the `sudo` group.
+Manages a declarative list of local accounts: creates or removes users, assigns supplementary groups, installs SSH authorized keys, and can grant per-user passwordless sudo.
 
-Account creation is controlled by feature flags. An SSH key must be set for any enabled account.
+Accounts are supplied as a list of dictionaries via `user_accounts`. Each entry requires a `name` and, unless `state: absent`, at least one SSH public key in `ssh_authorized_keys`.
+
+## Example
+
+```yaml
+user_accounts:
+  - name: sysadmin
+    groups: [sudo]
+    sudo_nopasswd: true
+    ssh_authorized_keys:
+      - "ssh-ed25519 AAAA... admin@laptop"
+  - name: deployment
+    groups: [docker]
+    ssh_authorized_keys:
+      - "ssh-ed25519 AAAA... ci@runner"
+  - name: olduser
+    state: absent
+```
+
+## Entry fields
+
+| Field | Default | Description |
+| --- | --- | --- |
+| `name` | required | Login name |
+| `state` | `present` | `present` or `absent` |
+| `groups` | none | Supplementary groups, e.g. `[sudo, docker]` (appended) |
+| `append` | `true` | Keep existing supplementary groups |
+| `shell` | `/bin/bash` | Login shell |
+| `create_home` | `true` | Create the home directory |
+| `system` | `false` | Create a system account |
+| `ssh_authorized_keys` | required unless absent | List of public keys |
+| `sudo_nopasswd` | `false` | Write a drop-in granting this user full passwordless sudo |
 
 ## Variables
 
 | Variable | Default |
 | --- | --- |
-| `users_setup_sysadmin` | `true` |
-| `users_setup_deployment` | `false` |
-| `sysadmin_user` | `sysadmin` |
-| `sysadmin_public_ssh_key` | required if enabled |
-| `deployment_user` | `deployment` |
-| `deployment_public_ssh_key` | required if enabled |
+| `user_accounts` | `[]` |
+
+`sudo_nopasswd: true` writes `/etc/sudoers.d/user-<name>` with `<name> ALL=(ALL) NOPASSWD: ALL`, which grants full sudo without requiring membership in the `sudo` group. The rule is removed when the entry sets `sudo_nopasswd: false` or `state: absent`. The role also removes the legacy group-wide `/etc/sudoers.d/sudo-nopasswd` drop-in. Keys are additive; existing keys not listed for a user are left in place.

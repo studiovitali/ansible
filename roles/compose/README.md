@@ -19,7 +19,7 @@ With `compose_sops` enabled, the role reads `*.sops.env` files from the host, de
 | `compose_repo` | `""` |
 | `compose_version` | `main` |
 | `compose_dir` | `/opt/docker` |
-| `compose_user` | `{{ deployment_user }}` |
+| `compose_user` | `{{ deployment_user \| default('deployment') }}` |
 | `compose_networks` | `[traefik]` |
 | `compose_manage_app_user` | `true` |
 | `compose_app_user` | `appuser` |

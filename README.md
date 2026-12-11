@@ -8,7 +8,7 @@ Opinionated roles for provisioning and hardening Debian hosts: baseline configur
 | --- | --- |
 | [common](roles/common/README.md) | Baseline: applies `base`, `users` and `security` |
 | [base](roles/base/README.md) | Timezone, hostname, upgrades and common packages |
-| [users](roles/users/README.md) | Sysadmin and deployment accounts |
+| [users](roles/users/README.md) | Declarative user accounts and SSH keys |
 | [security](roles/security/README.md) | SSH hardening |
 | [docker](roles/docker/README.md) | Docker Engine and compose plugin |
 | [compose](roles/compose/README.md) | Git-based compose deployments |
@@ -54,12 +54,7 @@ Set variables in `group_vars` or pass them as role vars. Defaults are shown.
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `users_setup_sysadmin` | `true` | Create the sysadmin account |
-| `users_setup_deployment` | `false` | Create the deployment account |
-| `sysadmin_user` | `sysadmin` | Sysadmin account name |
-| `sysadmin_public_ssh_key` | required if enabled | Sysadmin SSH public key |
-| `deployment_user` | `deployment` | Deployment account name |
-| `deployment_public_ssh_key` | required if enabled | Deployment SSH public key |
+| `user_accounts` | `[]` | List of account definitions (see [role README](roles/users/README.md)) |
 
 ### security
 
@@ -80,7 +75,7 @@ Set variables in `group_vars` or pass them as role vars. Defaults are shown.
 | `compose_repo` | `""` | Git repository to deploy; required |
 | `compose_version` | `main` | Git branch, tag or commit |
 | `compose_dir` | `/opt/docker` | Checkout directory |
-| `compose_user` | `{{ deployment_user }}` | Owner of the checkout and user running compose |
+| `compose_user` | `{{ deployment_user \| default('deployment') }}` | Owner of the checkout and user running compose |
 | `compose_networks` | `[traefik]` | External Docker networks to create |
 | `compose_manage_app_user` | `true` | Create the unprivileged container app user |
 | `compose_app_user` | `appuser` | App user name |

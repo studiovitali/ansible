@@ -1,8 +1,76 @@
 ---
-- name: Configure sysadmin user
-  ansible.builtin.import_tasks: sysadmin.yml
-  when: users_setup_sysadmin | bool
+- name: Validate user account definitions
+  ansible.builtin.assert:
+    that:
+      - item.name is defined
+      - item.name | length > 0
+      - item.state | default('present') == 'absent' or
+        (item.ssh_authorized_keys | default([]) is sequence and
+         item.ssh_authorized_keys | default([]) | length > 0)
+    fail_msg: >-
+      Invalid user_accounts entry: {{ item | to_json }}.
+      Each entry needs a non-empty name and, unless state is absent,
+      a non-empty ssh_authorized_keys list.
+    quiet: true
+  loop: "{{ user_accounts }}"
+  loop_control:
+    label: "{{ item.name | default('unnamed') }}"
 
-- name: Configure deployment user
-  ansible.builtin.import_tasks: deployment.yml
-  when: users_setup_deployment | bool
+- name: Manage user accounts
+  ansible.builtin.user:
+    name: "{{ item.name }}"
+    state: "{{ item.state | default('present') }}"
+    groups: "{{ item.groups | default(omit) }}"
+    append: "{{ item.append | default(true) }}"
+    shell: "{{ item.shell | default('/bin/bash') }}"
+    create_home: "{{ item.create_home | default(true) }}"
+    system: "{{ item.system | default(false) }}"
+  loop: "{{ user_accounts }}"
+  loop_control:
+    label: "{{ item.name }}"
+  become: true
+
+- name: Install authorized SSH keys
+  ansible.posix.authorized_key:
+    user: "{{ item.0.name }}"
+    key: "{{ item.1 }}"
+    state: present
+  loop: >-
+    {{ user_accounts | selectattr('ssh_authorized_keys', 'defined')
+       | subelements('ssh_authorized_keys') }}
+  loop_control:
+    label: "{{ item.0.name }}"
+  when: item.0.state | default('present') != 'absent'
+  become: true
+
+- name: Configure per-user passwordless sudo
+  ansible.builtin.copy:
+    dest: "/etc/sudoers.d/user-{{ item.name | regex_replace('[^A-Za-z0-9_-]', '_') }}"
+    content: "{{ item.name }} ALL=(ALL) NOPASSWD: ALL\n"
+    mode: "0440"
+    validate: /usr/sbin/visudo -cf %s
+  loop: "{{ user_accounts }}"
+  loop_control:
+    label: "{{ item.name }}"
+  when:
+    - item.state | default('present') != 'absent'
+    - item.sudo_nopasswd | default(false) | bool
+  become: true
+
+- name: Remove per-user passwordless sudo rules
+  ansible.builtin.file:
+    path: "/etc/sudoers.d/user-{{ item.name | regex_replace('[^A-Za-z0-9_-]', '_') }}"
+    state: absent
+  loop: "{{ user_accounts }}"
+  loop_control:
+    label: "{{ item.name }}"
+  when: >-
+    item.state | default('present') == 'absent' or
+    not (item.sudo_nopasswd | default(false) | bool)
+  become: true
+
+- name: Remove legacy group-wide passwordless sudo drop-in
+  ansible.builtin.file:
+    path: /etc/sudoers.d/sudo-nopasswd
+    state: absent
+  become: true
