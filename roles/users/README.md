@@ -2,12 +2,12 @@
 
 Manages a declarative list of local accounts: creates or removes users, assigns supplementary groups, installs SSH authorized keys, and can grant per-user passwordless sudo.
 
-Accounts are supplied as a list of dictionaries via `user_accounts`. Each entry requires a `name` and, unless `state: absent`, at least one SSH public key in `ssh_authorized_keys`.
+Accounts are supplied as a list of dictionaries via `users_accounts`. Each entry requires a `name` and, unless `state: absent`, at least one SSH public key in `ssh_authorized_keys`.
 
 ## Example
 
 ```yaml
-user_accounts:
+users_accounts:
   - name: sysadmin
     groups: [sudo]
     sudo_nopasswd: true
@@ -39,6 +39,6 @@ user_accounts:
 
 | Variable | Default |
 | --- | --- |
-| `user_accounts` | `[]` |
+| `users_accounts` | `[]` |
 
 `sudo_nopasswd: true` writes `/etc/sudoers.d/user-<name>` with `<name> ALL=(ALL) NOPASSWD: ALL`, which grants full sudo without requiring membership in the `sudo` group. The rule is removed when the entry sets `sudo_nopasswd: false` or `state: absent`. The role also removes the legacy group-wide `/etc/sudoers.d/sudo-nopasswd` drop-in. Keys are additive; existing keys not listed for a user are left in place.

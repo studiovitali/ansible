@@ -8,11 +8,11 @@
         (item.ssh_authorized_keys | default([]) is sequence and
          item.ssh_authorized_keys | default([]) | length > 0)
     fail_msg: >-
-      Invalid user_accounts entry: {{ item | to_json }}.
+      Invalid users_accounts entry: {{ item | to_json }}.
       Each entry needs a non-empty name and, unless state is absent,
       a non-empty ssh_authorized_keys list.
     quiet: true
-  loop: "{{ user_accounts }}"
+  loop: "{{ users_accounts }}"
   loop_control:
     label: "{{ item.name | default('unnamed') }}"
 
@@ -25,7 +25,7 @@
     shell: "{{ item.shell | default('/bin/bash') }}"
     create_home: "{{ item.create_home | default(true) }}"
     system: "{{ item.system | default(false) }}"
-  loop: "{{ user_accounts }}"
+  loop: "{{ users_accounts }}"
   loop_control:
     label: "{{ item.name }}"
   become: true
@@ -36,7 +36,7 @@
     key: "{{ item.1 }}"
     state: present
   loop: >-
-    {{ user_accounts | selectattr('ssh_authorized_keys', 'defined')
+    {{ users_accounts | selectattr('ssh_authorized_keys', 'defined')
        | subelements('ssh_authorized_keys') }}
   loop_control:
     label: "{{ item.0.name }}"
@@ -49,7 +49,7 @@
     content: "{{ item.name }} ALL=(ALL) NOPASSWD: ALL\n"
     mode: "0440"
     validate: /usr/sbin/visudo -cf %s
-  loop: "{{ user_accounts }}"
+  loop: "{{ users_accounts }}"
   loop_control:
     label: "{{ item.name }}"
   when:
@@ -61,7 +61,7 @@
   ansible.builtin.file:
     path: "/etc/sudoers.d/user-{{ item.name | regex_replace('[^A-Za-z0-9_-]', '_') }}"
     state: absent
-  loop: "{{ user_accounts }}"
+  loop: "{{ users_accounts }}"
   loop_control:
     label: "{{ item.name }}"
   when: >-

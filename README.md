@@ -54,7 +54,7 @@ Set variables in `group_vars` or pass them as role vars. Defaults are shown.
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `user_accounts` | `[]` | List of account definitions (see [role README](roles/users/README.md)) |
+| `users_accounts` | `[]` | List of account definitions (see [role README](roles/users/README.md)) |
 
 ### security
 

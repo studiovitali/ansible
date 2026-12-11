@@ -1,12 +1,2 @@
 ---
-## Accounts managed by this role. Each entry accepts:
-##   name               (required) login name
-##   state              present (default) or absent
-##   groups             list of supplementary groups, e.g. [sudo, docker]
-##   append             keep existing supplementary groups (default: true)
-##   shell              login shell (default: /bin/bash)
-##   create_home        create the home directory (default: true)
-##   system             create a system account (default: false)
-##   ssh_authorized_keys  list of public keys; required unless state is absent
-##   sudo_nopasswd      grant full passwordless sudo to this user (default: false)
-user_accounts: []  # noqa: var-naming[no-role-prefix]
+users_accounts: []
