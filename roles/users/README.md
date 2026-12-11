@@ -29,7 +29,7 @@ users_accounts:
 | `state` | `present` | `present` or `absent` |
 | `groups` | none | Supplementary groups, e.g. `[sudo, docker]` (appended) |
 | `append` | `true` | Keep existing supplementary groups |
-| `shell` | `/bin/bash` | Login shell |
+| `shell` | system default | Login shell |
 | `create_home` | `true` | Create the home directory |
 | `system` | `false` | Create a system account |
 | `ssh_authorized_keys` | required unless absent | List of public keys |
@@ -41,4 +41,4 @@ users_accounts:
 | --- | --- |
 | `users_accounts` | `[]` |
 
-`sudo_nopasswd: true` writes `/etc/sudoers.d/user-<name>` with `<name> ALL=(ALL) NOPASSWD: ALL`, which grants full sudo without requiring membership in the `sudo` group. The rule is removed when the entry sets `sudo_nopasswd: false` or `state: absent`. The role also removes the legacy group-wide `/etc/sudoers.d/sudo-nopasswd` drop-in. Keys are additive; existing keys not listed for a user are left in place.
+`sudo_nopasswd: true` adds `<name> ALL=(ALL) NOPASSWD: ALL` to `/etc/sudoers.d/user-nopasswd`, which grants full sudo without requiring membership in the `sudo` group. The file is rewritten each run, so a rule disappears when its entry sets `sudo_nopasswd: false` or `state: absent`, and the file is removed when no entry needs it. The role also removes the legacy group-wide `/etc/sudoers.d/sudo-nopasswd` drop-in. Keys are additive; existing keys not listed for a user are left in place.

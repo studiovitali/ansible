@@ -22,7 +22,7 @@
     state: "{{ item.state | default('present') }}"
     groups: "{{ item.groups | default(omit) }}"
     append: "{{ item.append | default(true) }}"
-    shell: "{{ item.shell | default('/bin/bash') }}"
+    shell: "{{ item.shell | default(omit) }}"
     create_home: "{{ item.create_home | default(true) }}"
     system: "{{ item.system | default(false) }}"
   loop: "{{ users_accounts }}"
@@ -43,33 +43,32 @@
   when: item.0.state | default('present') != 'absent'
   become: true
 
-- name: Configure per-user passwordless sudo
-  ansible.builtin.copy:
-    dest: "/etc/sudoers.d/user-{{ item.name | regex_replace('[^A-Za-z0-9_-]', '_') }}"
-    content: "{{ item.name }} ALL=(ALL) NOPASSWD: ALL\n"
-    mode: "0440"
-    validate: /usr/sbin/visudo -cf %s
-  loop: "{{ users_accounts }}"
-  loop_control:
-    label: "{{ item.name }}"
-  when:
-    - item.state | default('present') != 'absent'
-    - item.sudo_nopasswd | default(false) | bool
+- name: Manage passwordless sudo
+  vars:
+    users_sudo_rules: |
+      {% for user in users_accounts if user.sudo_nopasswd | default(false) and user.state | default('present') != 'absent' %}
+      {{ user.name }} ALL=(ALL) NOPASSWD: ALL
+      {% endfor %}
   become: true
+  block:
+    - name: Configure passwordless sudo
+      ansible.builtin.copy:
+        dest: /etc/sudoers.d/user-nopasswd
+        content: "{{ users_sudo_rules }}"
+        mode: "0440"
+        validate: /usr/sbin/visudo -cf %s
+      when: users_sudo_rules | default('', true) | trim | length > 0
 
-- name: Remove per-user passwordless sudo rules
-  ansible.builtin.file:
-    path: "/etc/sudoers.d/user-{{ item.name | regex_replace('[^A-Za-z0-9_-]', '_') }}"
-    state: absent
-  loop: "{{ users_accounts }}"
-  loop_control:
-    label: "{{ item.name }}"
-  when: >-
-    item.state | default('present') == 'absent' or
-    not (item.sudo_nopasswd | default(false) | bool)
-  become: true
+    - name: Remove unused passwordless sudo drop-in
+      ansible.builtin.file:
+        path: /etc/sudoers.d/user-nopasswd
+        state: absent
+      when: users_sudo_rules | default('', true) | trim | length == 0
 
-- name: Remove legacy group-wide passwordless sudo drop-in
+## Migration shim: 0.2.x wrote this group-wide drop-in, granting passwordless
+## sudo to every sudo-group member. Remove it on upgrade so the old grant
+## cannot linger. Delete this task once existing hosts have migrated.
+- name: Remove legacy group-wide passwordless sudo drop-in (migration shim)
   ansible.builtin.file:
     path: /etc/sudoers.d/sudo-nopasswd
     state: absent
