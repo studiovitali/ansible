@@ -1,5 +1,6 @@
 ---
 base_timezone: "Europe/Zurich"
+base_hostname: "{{ inventory_hostname }}"
 base_packages:
   - acl
   - ca-certificates
