@@ -1,55 +1,93 @@
-Opinionated set of roles to configure reasonable defaults for newly provisioned hosts. The repository provides a ready-to-use Ansible Collection (`studiovitali.ansible`) containing reusable roles.
+# studiovitali.ansible
 
-Currently only supports Debian-based systems. All roles use `become`, so the connecting user needs passwordless sudo.
+Opinionated roles to configure newly provisioned hosts. The collection targets Debian bookworm and trixie. All roles use `become`, so the connecting user needs passwordless sudo.
 
-## Role order
-
-Use `common` for the standard baseline. It composes the lower-level roles in order:
-
-1. `common` - applies `base`, then `users`, then `security`.
-   - `base` - OS baseline, shared packages, upgrades and reboot.
-   - `users` - sysadmin and deployment accounts (`users_setup_sysadmin`, `users_setup_deployment`).
-   - `security` - SSH hardening; depends on `users`.
-2. `docker` - Docker Engine, compose plugin, and optional `docker_users` group membership.
-3. `compose` - deploy a compose project and optionally create the container app user; depends on `users` and `docker`.
-
-For the usual setup, list only the roles you need at the top level:
+## Install
 
 ```yaml
-roles:
-  - studiovitali.ansible.common
-  - studiovitali.ansible.compose
+# requirements.yml
+collections:
+  - name: git+https://github.com/studiovitali/ansible.git
+    type: git
+    version: 0.2.0
 ```
 
-Hard prerequisites are declared in each role's `meta/main.yml`, so `users` is pulled in by `security` and `compose`, and `docker` by `compose`. The lower-level roles remain available directly for hosts that only need part of the baseline.
+```sh
+ansible-galaxy collection install -r requirements.yml
+```
 
-## Variable contract
+Requires ansible-core 2.15 or newer.
 
-The roles share these variables. Set them in `group_vars` or pass them as role vars:
+## Roles
+
+| Role | Purpose |
+| --- | --- |
+| [common](roles/common/README.md) | Baseline: applies `base`, `users` and `security` |
+| [base](roles/base/README.md) | Timezone, hostname, upgrades and common packages |
+| [users](roles/users/README.md) | Sysadmin and deployment accounts |
+| [security](roles/security/README.md) | SSH hardening |
+| [docker](roles/docker/README.md) | Docker Engine and compose plugin |
+| [compose](roles/compose/README.md) | Git-based compose deployments |
+
+Dependencies are declared in each role's `meta/main.yml`: `security` and `compose` pull in `users`, and `compose` pulls in `docker`. For the usual setup, list only the top-level roles:
 
 ```yaml
-sysadmin_user: sysadmin
-sysadmin_public_ssh_key: "ssh-ed25519 AAAA..."
-
-deployment_user: deployment
-deployment_public_ssh_key: "ssh-ed25519 AAAA..."
-
-users_setup_sysadmin: true
-users_setup_deployment: true # required before using the compose role
-
-# existing users that may use the Docker daemon (required for compose)
-docker_users:
-  - "{{ deployment_user }}"
-
-compose_repo: "git@example.com:team/app.git"
-
-# optional: unprivileged host user for container execution (UID/GID 9999)
-compose_manage_app_user: true
-
-# optional: decrypt *.sops.env files in the checkout (controller-side)
-compose_sops: true
+- hosts: all
+  roles:
+    - studiovitali.ansible.common
+    - studiovitali.ansible.docker
+    - studiovitali.ansible.compose
 ```
 
-`compose` creates its checkout directory (default `/opt/docker`), ensures the external networks in `compose_networks` exist (default `traefik`), then deploys every `<stack>/compose.yaml` it finds. Shared bases live outside that convention (e.g. `_common/base.yaml`), so adding or removing stacks needs no Ansible changes and deploy order does not matter. `compose_user` must already exist (the `users` role manages it) and be a member of the `docker` group, which is why `docker_users` must include it.
+## Variables
 
-With `compose_sops`, the role decrypts `*.sops.env` files to sibling `.env` files **on the controller** and copies only the plaintext to the host. This requires the `sops` binary and the `community.sops` collection on the controller, plus `SOPS_AGE_KEY` (the age private key) in the controller environment. No sops binary or age key is installed on the target host.
+Set variables in `group_vars` or pass them as role vars. Defaults are shown.
+
+### base
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `base_timezone` | `Europe/Zurich` | System timezone |
+| `base_hostname` | `{{ inventory_hostname }}` | System hostname |
+| `base_packages` | see role README | Packages installed on every host |
+
+### users
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `users_setup_sysadmin` | `true` | Create the sysadmin account |
+| `users_setup_deployment` | `false` | Create the deployment account |
+| `sysadmin_user` | `sysadmin` | Sysadmin account name |
+| `sysadmin_public_ssh_key` | required if enabled | Sysadmin SSH public key |
+| `deployment_user` | `deployment` | Deployment account name |
+| `deployment_public_ssh_key` | required if enabled | Deployment SSH public key |
+
+### security
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `security_sshd_permit_root_login` | `prohibit-password` | `PermitRootLogin` value in the sshd drop-in |
+
+### docker
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `docker_users` | `[]` | Existing users that may use the Docker daemon |
+
+### compose
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `compose_repo` | `""` | Git repository to deploy; required |
+| `compose_version` | `main` | Git branch, tag or commit |
+| `compose_dir` | `/opt/docker` | Checkout directory |
+| `compose_user` | `{{ deployment_user }}` | Owner of the checkout and user running compose |
+| `compose_networks` | `[traefik]` | External Docker networks to create |
+| `compose_manage_app_user` | `true` | Create the unprivileged container app user |
+| `compose_app_user` | `appuser` | App user name |
+| `compose_app_uid` | `9999` | App user UID |
+| `compose_app_gid` | `9999` | App user GID |
+| `compose_sops` | `false` | Decrypt `*.sops.env` files on the controller |
+| `compose_sops_age_key` | `{{ lookup('env', 'SOPS_AGE_KEY') }}` | Age private key used for decryption |
+
+`compose_user` must already exist and be a member of the `docker` group, so include it in `docker_users`. `common` has no variables.

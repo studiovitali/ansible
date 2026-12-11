@@ -1,11 +1,20 @@
-## galaxy.yml
-
 namespace: studiovitali
 name: ansible
 readme: README.md
-version: 0.1.4
+version: 0.2.0
 authors:
   - Studio Vitali
 description: Studio Ansible collection containing common roles
 license:
   - MIT
+repository: https://github.com/studiovitali/ansible
+tags:
+  - infrastructure
+  - linux
+  - tools
+
+dependencies:
+  "ansible.posix": ">=1.5.4"
+  "community.docker": ">=3.0.0"
+  "community.general": ">=8.0.0"
+  "community.sops": ">=1.4.0"
