@@ -100,6 +100,9 @@
 - name: Deploy compose stacks
   community.docker.docker_compose_v2:
     project_src: "{{ item }}"
+    env_files:
+      - ../_common/.env
+      - .env
     pull: always
     remove_orphans: true
     state: present
