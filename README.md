@@ -59,6 +59,10 @@ Set variables in `group_vars` or pass them as role vars. Defaults are shown.
 | Variable | Default | Description |
 | --- | --- | --- |
 | `security_sshd_permit_root_login` | `prohibit-password` | `PermitRootLogin` value in the sshd drop-in |
+| `security_sshd_password_authentication` | `false` | Allow SSH password authentication |
+| `security_sshd_kbd_interactive_authentication` | `false` | Allow keyboard-interactive authentication |
+| `security_sshd_conf_src` | `sshd.conf.j2` | Template used for the sshd drop-in |
+| `security_sshd_extra_options` | `{}` | Extra `Directive value` pairs appended to the drop-in |
 
 ### docker
 

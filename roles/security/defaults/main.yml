@@ -1,2 +1,6 @@
 ---
 security_sshd_permit_root_login: prohibit-password
+security_sshd_password_authentication: false
+security_sshd_kbd_interactive_authentication: false
+security_sshd_conf_src: sshd.conf.j2
+security_sshd_extra_options: {}

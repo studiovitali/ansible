@@ -1,5 +1,8 @@
 ## Ansible managed
 
-PermitRootLogin {{ security_sshd_permit_root_login }}
-PasswordAuthentication no
-KbdInteractiveAuthentication no
+PermitRootLogin {{ (security_sshd_permit_root_login | ternary('yes', 'no')) if security_sshd_permit_root_login is boolean else security_sshd_permit_root_login }}
+PasswordAuthentication {{ security_sshd_password_authentication | bool | ternary('yes', 'no') }}
+KbdInteractiveAuthentication {{ security_sshd_kbd_interactive_authentication | bool | ternary('yes', 'no') }}
+{% for option, value in security_sshd_extra_options.items() %}
+{{ option }} {{ value }}
+{% endfor %}
