@@ -12,5 +12,3 @@ sshd is reloaded when the drop-in changes.
 | Variable | Default |
 | --- | --- |
 | `security_sshd_permit_root_login` | `prohibit-password` |
-
-Depends on `users`.

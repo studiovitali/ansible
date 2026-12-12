@@ -12,7 +12,7 @@ Opinionated roles for provisioning and hardening Debian hosts: baseline configur
 | [security](roles/security/README.md) | SSH hardening |
 | [docker](roles/docker/README.md) | Docker Engine and compose plugin |
 
-Dependencies are declared in each role's `meta/main.yml`: `security` pulls in `users`. For the usual setup, list only the top-level roles:
+For the usual setup, list only the top-level roles:
 
 ```yaml
 - hosts: all
