@@ -1,10 +1,10 @@
 namespace: studiovitali
 name: ansible
 readme: README.md
-version: 0.2.0
+version: 0.3.0
 authors:
   - Studio Vitali
-description: Opinionated roles for provisioning and hardening Debian hosts, including Docker and Compose deployments
+description: Opinionated roles for provisioning and hardening Debian hosts, including baseline configuration, user management, SSH hardening and Docker
 license:
   - MIT
 repository: https://github.com/studiovitali/ansible
@@ -17,4 +17,10 @@ dependencies:
   "ansible.posix": ">=1.5.4"
   "community.docker": ">=3.0.0"
   "community.general": ">=8.0.0"
-  "community.sops": ">=1.4.0"
+
+build_ignore:
+  - .ansible
+  - .kilo
+  - .DS_Store
+  - "._*"
+  - "*.tar.gz"
