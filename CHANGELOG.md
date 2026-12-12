@@ -2,20 +2,27 @@
 
 Notable changes to the `studiovitali.ansible` collection. Releases are tagged; version pins are listed per release.
 
-## 0.3.0
+## [Unreleased]
+
+## [0.3.0] - 2026-12-12
 
 ### Added
 
 - `users`: `users_accounts`, a declarative list of accounts that replaces the fixed sysadmin/deployment setup. Each entry supports `name`, `state`, `groups`, `append`, `shell`, `create_home`, `system`, `ssh_authorized_keys` and `sudo_nopasswd`.
 - `users`: per-user passwordless sudo via `sudo_nopasswd`, written to `/etc/sudoers.d/user-nopasswd`.
-- `base`: `base_extra_packages` adds packages without replacing `base_packages`; `base_upgrade`/`base_upgrade_type` control the upgrade; `base_reboot`, `base_reboot_delay` and `base_reboot_timeout` control the reboot handler; empty `base_timezone`/`base_hostname` skip those tasks.
+- `base`: `base_extra_packages` adds packages without replacing `base_packages`.
+- `base`: `base_upgrade` and `base_upgrade_type` control the distribution upgrade.
+- `base`: `base_reboot`, `base_reboot_delay` and `base_reboot_timeout` control the reboot handler.
+- `base`: empty `base_timezone` and `base_hostname` skip those tasks.
 - Role argument specs for `base`, `security` and `users`.
 
 ### Changed
 
 - `users`: authorized keys are authoritative for accounts with a non-empty `ssh_authorized_keys` list, so keys not listed are removed.
 - `users`: removes the legacy group-wide `/etc/sudoers.d/sudo-nopasswd` drop-in on upgrade. Passwordless sudo is now granted per user instead of to everyone in the `sudo` group.
-- `security`: `PasswordAuthentication` and `KbdInteractiveAuthentication` are now variable-driven (`security_sshd_password_authentication`, `security_sshd_kbd_interactive_authentication`); added `security_sshd_conf_src` to replace the drop-in template and `security_sshd_extra_options` to append additional directives. The argument spec validates `security_sshd_permit_root_login`, and unquoted YAML `yes`/`no` are normalized in the drop-in.
+- `security`: `PasswordAuthentication` and `KbdInteractiveAuthentication` are now variable-driven (`security_sshd_password_authentication`, `security_sshd_kbd_interactive_authentication`).
+- `security`: added `security_sshd_conf_src` to replace the drop-in template and `security_sshd_extra_options` to append additional directives.
+- `security`: the argument spec validates `security_sshd_permit_root_login`, and unquoted YAML `yes`/`no` are normalized in the drop-in.
 - `docker`: declares the `users` role dependency so accounts exist before Docker access is granted.
 - `security`: dropped the `users` role dependency, so the role can be applied on its own. Apply `users` before `security` when managing accounts and keys yourself; `common` already does this.
 - Documentation: role READMEs are the source of truth for variables, the top-level README is trimmed, and the collection description is updated.
@@ -32,7 +39,7 @@ Notable changes to the `studiovitali.ansible` collection. Releases are tagged; v
 - ansible-core: `>=2.15.0`.
 - Collections: `ansible.posix >=1.5.4`, `community.docker >=3.0.0`, `community.general >=8.0.0`.
 
-## 0.2.0
+## [0.2.0] - 2026-12-11
 
 ### Added
 
@@ -55,7 +62,7 @@ Notable changes to the `studiovitali.ansible` collection. Releases are tagged; v
 - ansible-core: `>=2.15.0`.
 - Collections: `ansible.posix >=1.5.4`, `community.docker >=3.0.0`, `community.general >=8.0.0`, `community.sops >=1.4.0`.
 
-## 0.1.4
+## [0.1.4] - 2026-11-19
 
 ### Changed
 
@@ -66,7 +73,7 @@ Notable changes to the `studiovitali.ansible` collection. Releases are tagged; v
 - Collection version: `0.1.4`.
 - ansible-core: `>=2.15.0`.
 
-## 0.1.3
+## [0.1.3] - 2026-11-18
 
 ### Fixed
 
@@ -77,7 +84,7 @@ Notable changes to the `studiovitali.ansible` collection. Releases are tagged; v
 - Collection version: `0.1.3`.
 - ansible-core: `>=2.15.0`.
 
-## 0.1.2
+## [0.1.2] - 2026-11-03
 
 ### Added
 
@@ -99,7 +106,7 @@ Notable changes to the `studiovitali.ansible` collection. Releases are tagged; v
 - Collection version: `0.1.2`.
 - ansible-core: `>=2.15.0`.
 
-## 0.1.1
+## [0.1.1] - 2026-09-04
 
 ### Added
 
@@ -108,14 +115,14 @@ Notable changes to the `studiovitali.ansible` collection. Releases are tagged; v
 ### Changed
 
 - `security`: validate the sshd drop-in with `sshd -t` and run the restart handler with `become`.
-- Package and comment cleanup.
+- General: package and comment cleanup.
 
 ### Pins
 
 - Collection version: `0.1.1` (previous metadata was `0.0.1`).
 - ansible-core: `>=2.15.0`.
 
-## 0.1.0
+## [0.1.0] - 2026-09-03
 
 ### Added
 
@@ -129,3 +136,12 @@ Notable changes to the `studiovitali.ansible` collection. Releases are tagged; v
 
 - Collection metadata version: `0.0.1` (released as tag `v0.1.0`).
 - ansible-core: `>=2.15.0`.
+
+[Unreleased]: https://github.com/studiovitali/ansible/compare/0.3.0...HEAD
+[0.3.0]: https://github.com/studiovitali/ansible/compare/0.2.0...0.3.0
+[0.2.0]: https://github.com/studiovitali/ansible/compare/0.1.4...0.2.0
+[0.1.4]: https://github.com/studiovitali/ansible/compare/0.1.3...0.1.4
+[0.1.3]: https://github.com/studiovitali/ansible/compare/0.1.2...0.1.3
+[0.1.2]: https://github.com/studiovitali/ansible/compare/0.1.1...0.1.2
+[0.1.1]: https://github.com/studiovitali/ansible/compare/v0.1.0...0.1.1
+[0.1.0]: https://github.com/studiovitali/ansible/releases/tag/v0.1.0
