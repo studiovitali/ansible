@@ -9,6 +9,11 @@ galaxy_info:
       versions:
         - bookworm
         - trixie
+    - name: Ubuntu
+      versions:
+        - jammy
+        - noble
+        - resolute
 
 dependencies:
   - role: base

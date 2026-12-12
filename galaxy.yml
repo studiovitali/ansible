@@ -4,7 +4,9 @@ readme: README.md
 version: 0.3.0
 authors:
   - Studio Vitali
-description: Opinionated roles for provisioning and hardening Debian hosts, including baseline configuration, user management, SSH hardening and Docker
+description: >-
+  Opinionated roles for provisioning and hardening Debian and Ubuntu hosts,
+  including baseline configuration, user management, SSH hardening and Docker
 license:
   - MIT
 repository: https://github.com/studiovitali/ansible

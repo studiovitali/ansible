@@ -4,6 +4,10 @@ Notable changes to the `studiovitali.ansible` collection. Releases are tagged; v
 
 ## [Unreleased]
 
+### Changed
+
+- Added Ubuntu 22.04 (jammy), 24.04 (noble) and 26.04 (resolute) to the supported platforms of `base`, `common`, `docker`, `security` and `users`. Ubuntu 22.04 is the minimum because `security` requires OpenSSH 8.7 or newer.
+
 ## [0.3.0] - 2026-12-12
 
 ### Added
