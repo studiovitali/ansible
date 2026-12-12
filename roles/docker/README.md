@@ -8,8 +8,9 @@ every name in `docker_users` must already exist, or the role fails.
 
 Docker packages come from Docker's official repository, built from the target's
 `distribution` fact, so the host must be a distribution Docker publishes
-packages for. Debian and Ubuntu are supported here; other Debian-family
-derivatives may not have a matching repository.
+packages for. Debian and Ubuntu are supported here and the role asserts one of
+them before making changes; other Debian-family derivatives may not have a
+matching repository.
 
 ## Variables
 

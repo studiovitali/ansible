@@ -2,11 +2,11 @@
 - name: Assert Debian-family platform
   ansible.builtin.assert:
     that:
-      - ansible_os_family | default('') == 'Debian'
+      - ansible_facts['os_family'] | default('') == 'Debian'
     fail_msg: >-
-      Unsupported platform: {{ ansible_distribution | default('unknown') }}
-      {{ ansible_distribution_version | default('unknown') }}
-      (family {{ ansible_os_family | default('unknown') }}). These roles
+      Unsupported platform: {{ ansible_facts['distribution'] | default('unknown') }}
+      {{ ansible_facts['distribution_version'] | default('unknown') }}
+      (family {{ ansible_facts['os_family'] | default('unknown') }}). These roles
       target Debian-family hosts and require fact gathering.
     quiet: true
 

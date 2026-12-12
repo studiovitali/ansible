@@ -40,4 +40,4 @@ collections:
 ansible-galaxy collection install -r requirements.yml
 ```
 
-Requires ansible-core 2.15 or newer. Roles use `become`, so the connecting user needs passwordless sudo. Fact gathering must stay enabled: each role asserts the Debian family at startup and fails with a clear message on other platforms. `security` requires OpenSSH 8.7 or newer, which makes Ubuntu 22.04 the minimum supported Ubuntu release. `docker` also requires a distribution Docker publishes packages for.
+Requires ansible-core 2.15 or newer. Roles use `become`, so the connecting user needs passwordless sudo. Fact gathering must stay enabled: each host-managing role asserts the Debian family at startup (`docker` additionally asserts Debian or Ubuntu) and fails with a clear message on other platforms. `security` requires OpenSSH 8.7 or newer, which makes Ubuntu 22.04 the minimum supported Ubuntu release. `docker` also requires a distribution Docker publishes packages for.
