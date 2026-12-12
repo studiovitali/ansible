@@ -1,6 +1,6 @@
 # Studio Vitali Ansible Collection
 
-Opinionated roles for provisioning and hardening Debian and Ubuntu hosts: baseline configuration, user management, SSH hardening, and Docker. Supports Debian bookworm and trixie, and Ubuntu 22.04 (jammy), 24.04 (noble) and 26.04 (resolute).
+Opinionated roles for provisioning and hardening Debian and Ubuntu hosts: baseline configuration, user management, SSH hardening, and Docker. Supports Debian bookworm and trixie, and Ubuntu 22.04 (jammy), 24.04 (noble) and 26.04 (resolute). The roles assume `apt` and `systemd`; other Debian-family derivatives often work but are untested.
 
 ## Roles
 
@@ -40,4 +40,4 @@ collections:
 ansible-galaxy collection install -r requirements.yml
 ```
 
-Requires ansible-core 2.15 or newer. Roles use `become`, so the connecting user needs passwordless sudo. `security` requires OpenSSH 8.7 or newer, which makes Ubuntu 22.04 the minimum supported Ubuntu release.
+Requires ansible-core 2.15 or newer. Roles use `become`, so the connecting user needs passwordless sudo. Fact gathering must stay enabled: each role asserts the Debian family at startup and fails with a clear message on other platforms. `security` requires OpenSSH 8.7 or newer, which makes Ubuntu 22.04 the minimum supported Ubuntu release. `docker` also requires a distribution Docker publishes packages for.

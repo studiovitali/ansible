@@ -7,6 +7,7 @@ Notable changes to the `studiovitali.ansible` collection. Releases are tagged; v
 ### Changed
 
 - Added Ubuntu 22.04 (jammy), 24.04 (noble) and 26.04 (resolute) to the supported platforms of `base`, `common`, `docker`, `security` and `users`. Ubuntu 22.04 is the minimum because `security` requires OpenSSH 8.7 or newer.
+- Each role now asserts the Debian family before making changes, so non-Debian hosts fail with a clear message instead of an `apt` error. Documentation describes the roles as apt/systemd based and other Debian-family derivatives as untested; `docker` additionally requires a Docker-published distribution.
 
 ## [0.3.0] - 2026-12-12
 
