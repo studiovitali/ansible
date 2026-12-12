@@ -8,6 +8,10 @@ Notable changes to the `studiovitali.ansible` collection. Releases are tagged; v
 
 - Added Ubuntu 22.04 (jammy), 24.04 (noble) and 26.04 (resolute) to the supported platforms of `base`, `common`, `docker`, `security` and `users`. Ubuntu 22.04 is the minimum because `security` requires OpenSSH 8.7 or newer.
 
+### Removed
+
+- `users`: removed the 0.3.0 migration shim that deleted the legacy group-wide `/etc/sudoers.d/sudo-nopasswd` drop-in. Hosts still carrying that file should remove it manually before upgrading.
+
 ## [0.3.0] - 2026-12-12
 
 ### Added

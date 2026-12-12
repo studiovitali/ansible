@@ -65,12 +65,3 @@
         path: /etc/sudoers.d/user-nopasswd
         state: absent
       when: users_sudo_rules | default('', true) | trim | length == 0
-
-## Migration shim: 0.2.x wrote this group-wide drop-in, granting passwordless
-## sudo to every sudo-group member. Remove it on upgrade so the old grant
-## cannot linger. Delete this task once existing hosts have migrated.
-- name: Remove legacy group-wide passwordless sudo drop-in (migration shim)
-  ansible.builtin.file:
-    path: /etc/sudoers.d/sudo-nopasswd
-    state: absent
-  become: true
