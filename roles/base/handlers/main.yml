@@ -2,5 +2,9 @@
 - name: Reboot system
   become: true
   ansible.builtin.reboot:
-    post_reboot_delay: 10
-  when: base_reboot_required_file.stat.exists
+    post_reboot_delay: "{{ base_reboot_delay }}"
+    reboot_timeout: "{{ base_reboot_timeout }}"
+  when:
+    - base_reboot
+    - base_reboot_required_file is defined
+    - base_reboot_required_file.stat.exists

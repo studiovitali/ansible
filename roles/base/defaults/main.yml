@@ -4,11 +4,15 @@ base_hostname: "{{ inventory_hostname }}"
 base_packages:
   - acl
   - ca-certificates
-  - curl
   - git
   - htop
   - openssh-server
-  - python3-debian
   - rsync
   - sudo
   - unattended-upgrades
+base_extra_packages: []
+base_upgrade: true
+base_upgrade_type: dist
+base_reboot: true
+base_reboot_delay: 10
+base_reboot_timeout: 600

@@ -44,9 +44,15 @@ Set variables in `group_vars` or pass them as role vars. Defaults are shown.
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `base_timezone` | `Europe/Zurich` | System timezone |
-| `base_hostname` | `{{ inventory_hostname }}` | System hostname |
+| `base_timezone` | `Europe/Zurich` | System timezone (empty skips) |
+| `base_hostname` | `{{ inventory_hostname }}` | System hostname (empty skips) |
 | `base_packages` | see role README | Packages installed on every host |
+| `base_extra_packages` | `[]` | Packages added to `base_packages` |
+| `base_upgrade` | `true` | Upgrade installed packages |
+| `base_upgrade_type` | `dist` | `apt` upgrade mode (`dist`, `full`, `safe`) |
+| `base_reboot` | `true` | Reboot when required |
+| `base_reboot_delay` | `10` | Delay after the reboot |
+| `base_reboot_timeout` | `600` | Reboot timeout |
 
 ### users
 
