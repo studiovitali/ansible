@@ -1,6 +1,6 @@
 # Studio Vitali Ansible Collection
 
-Opinionated roles for provisioning and hardening Debian hosts: baseline configuration, user management, SSH hardening, Docker, and Compose deployments. Supports Debian bookworm and trixie.
+Opinionated roles for provisioning and hardening Debian hosts: baseline configuration, user management, SSH hardening, and Docker. Supports Debian bookworm and trixie.
 
 ## Roles
 
@@ -11,15 +11,13 @@ Opinionated roles for provisioning and hardening Debian hosts: baseline configur
 | [users](roles/users/README.md) | Declarative user accounts and SSH keys |
 | [security](roles/security/README.md) | SSH hardening |
 | [docker](roles/docker/README.md) | Docker Engine and compose plugin |
-| [compose](roles/compose/README.md) | Git-based compose deployments |
 
-Dependencies are declared in each role's `meta/main.yml`: `security` and `compose` pull in `users`, and `compose` pulls in `docker`. For the usual setup, list only the top-level roles:
+Dependencies are declared in each role's `meta/main.yml`: `security` pulls in `users`. For the usual setup, list only the top-level roles:
 
 ```yaml
 - hosts: all
   roles:
     - studiovitali.ansible.common
-    - studiovitali.ansible.compose
 ```
 
 ## Install
@@ -67,21 +65,3 @@ Set variables in `group_vars` or pass them as role vars. Defaults are shown.
 | Variable | Default | Description |
 | --- | --- | --- |
 | `docker_users` | `[]` | Existing users that may use the Docker daemon |
-
-### compose
-
-| Variable | Default | Description |
-| --- | --- | --- |
-| `compose_repo` | `""` | Git repository to deploy; required |
-| `compose_version` | `main` | Git branch, tag or commit |
-| `compose_dir` | `/opt/docker` | Checkout directory |
-| `compose_user` | `{{ deployment_user \| default('deployment') }}` | Owner of the checkout and user running compose |
-| `compose_networks` | `[traefik]` | External Docker networks to create |
-| `compose_manage_app_user` | `true` | Create the unprivileged container app user |
-| `compose_app_user` | `appuser` | App user name |
-| `compose_app_uid` | `9999` | App user UID |
-| `compose_app_gid` | `9999` | App user GID |
-| `compose_sops` | `false` | Decrypt `*.sops.env` files on the controller |
-| `compose_sops_age_key` | `{{ lookup('env', 'SOPS_AGE_KEY') }}` | Age private key used for decryption |
-
-`compose_user` must already exist and be a member of the `docker` group, so include it in `docker_users`. `common` has no variables.
