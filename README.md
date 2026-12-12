@@ -12,13 +12,19 @@ Opinionated roles for provisioning and hardening Debian hosts: baseline configur
 | [security](roles/security/README.md) | SSH hardening |
 | [docker](roles/docker/README.md) | Docker Engine and compose plugin |
 
-For the usual setup, list only the top-level roles:
+Each role README documents its variables, defaults and behavior.
+
+## Usage
+
+For the usual setup, list only the top-level role:
 
 ```yaml
 - hosts: all
   roles:
     - studiovitali.ansible.common
 ```
+
+`common` applies `base`, `users` and `security` in that order. When composing roles yourself, apply `users` before `security` so keys exist before password authentication is disabled. `docker` requires the users in `docker_users` to exist already.
 
 ## Install
 
@@ -35,43 +41,3 @@ ansible-galaxy collection install -r requirements.yml
 ```
 
 Requires ansible-core 2.15 or newer. Roles use `become`, so the connecting user needs passwordless sudo.
-
-## Variables
-
-Set variables in `group_vars` or pass them as role vars. Defaults are shown.
-
-### base
-
-| Variable | Default | Description |
-| --- | --- | --- |
-| `base_timezone` | `Europe/Zurich` | System timezone (empty skips) |
-| `base_hostname` | `{{ inventory_hostname }}` | System hostname (empty skips) |
-| `base_packages` | see role README | Packages installed on every host |
-| `base_extra_packages` | `[]` | Packages added to `base_packages` |
-| `base_upgrade` | `true` | Upgrade installed packages |
-| `base_upgrade_type` | `dist` | `apt` upgrade mode (`dist`, `full`, `safe`) |
-| `base_reboot` | `true` | Reboot when required |
-| `base_reboot_delay` | `10` | Delay after the reboot |
-| `base_reboot_timeout` | `600` | Reboot timeout |
-
-### users
-
-| Variable | Default | Description |
-| --- | --- | --- |
-| `users_accounts` | `[]` | List of account definitions (see [role README](roles/users/README.md)) |
-
-### security
-
-| Variable | Default | Description |
-| --- | --- | --- |
-| `security_sshd_permit_root_login` | `prohibit-password` | `PermitRootLogin` value in the sshd drop-in |
-| `security_sshd_password_authentication` | `false` | Allow SSH password authentication |
-| `security_sshd_kbd_interactive_authentication` | `false` | Allow keyboard-interactive authentication |
-| `security_sshd_conf_src` | `sshd.conf.j2` | Template used for the sshd drop-in |
-| `security_sshd_extra_options` | `{}` | Extra `Directive value` pairs appended to the drop-in |
-
-### docker
-
-| Variable | Default | Description |
-| --- | --- | --- |
-| `docker_users` | `[]` | Existing users that may use the Docker daemon |
