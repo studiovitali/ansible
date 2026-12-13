@@ -1,0 +1,9 @@
+---
+argument_specs:
+  main:
+    short_description: Installs Docker Engine and the compose plugin from Docker's APT repository.
+    options:
+      docker_users:
+        type: list
+        elements: str
+        description: Existing users allowed to access the Docker daemon.

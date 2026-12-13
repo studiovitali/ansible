@@ -1,7 +1,7 @@
 ---
 galaxy_info:
   author: Studio Vitali
-  description: Installs essential system utilities and applies upgrades on Debian.
+  description: Sets the timezone and hostname, upgrades installed packages, installs common utilities and reboots when necessary.
   license: MIT
   min_ansible_version: "2.15"
   platforms:

@@ -1,0 +1,38 @@
+---
+argument_specs:
+  main:
+    short_description: Sets the timezone and hostname, upgrades installed packages, installs common utilities and reboots when necessary.
+    options:
+      base_timezone:
+        type: str
+        description: Timezone name. An empty string skips the task.
+      base_hostname:
+        type: str
+        description: Hostname to set. An empty string skips the task.
+      base_packages:
+        type: list
+        elements: str
+        description: Packages installed on every host.
+      base_extra_packages:
+        type: list
+        elements: str
+        description: Packages installed in addition to C(base_packages).
+      base_upgrade:
+        type: bool
+        description: Upgrade installed packages.
+      base_upgrade_type:
+        type: str
+        choices:
+          - dist
+          - full
+          - safe
+        description: C(apt) upgrade mode used when C(base_upgrade) is true.
+      base_reboot:
+        type: bool
+        description: Reboot after an upgrade when the reboot-required marker exists.
+      base_reboot_delay:
+        type: int
+        description: Seconds to wait after the reboot before continuing.
+      base_reboot_timeout:
+        type: int
+        description: Seconds to wait for the host to come back.

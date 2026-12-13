@@ -1,7 +1,7 @@
 ---
 galaxy_info:
   author: Studio Vitali
-  description: Applies the standard baseline for any host - system updates, admin users and SSH hardening.
+  description: Applies the standard baseline by composing the base, users and security roles.
   license: MIT
   min_ansible_version: "2.15"
   platforms:

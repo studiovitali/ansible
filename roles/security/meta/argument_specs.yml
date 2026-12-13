@@ -1,0 +1,33 @@
+---
+argument_specs:
+  main:
+    short_description: Installs OpenSSH and hardens the sshd configuration.
+    options:
+      security_sshd_permit_root_login:
+        type: str
+        choices:
+          - "yes"
+          - prohibit-password
+          - without-password
+          - forced-commands-only
+          - "no"
+        description:
+          - C(PermitRootLogin) value.
+          - Boolean values are rendered as C(yes) or C(no).
+      security_sshd_password_authentication:
+        type: bool
+        description: Allow SSH password authentication.
+      security_sshd_kbd_interactive_authentication:
+        type: bool
+        description: Allow keyboard-interactive authentication.
+      security_sshd_conf_src:
+        type: str
+        description: >-
+          Template used for the drop-in. An override must be an absolute path
+          or a path inside a role's C(templates/) directory.
+      security_sshd_extra_options:
+        type: dict
+        description: >-
+          Additional C(Directive value) pairs appended to the drop-in. Managed
+          directives cannot be overridden this way; sshd uses the first value
+          it reads.

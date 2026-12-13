@@ -4,6 +4,10 @@ Notable changes to the `studiovitali.ansible` collection. Releases are tagged; v
 
 ## [Unreleased]
 
+### Added
+
+- `docker`: role argument spec.
+
 ### Changed
 
 - Added Ubuntu 22.04 (jammy), 24.04 (noble) and 26.04 (resolute) to the supported platforms of `base`, `common`, `docker`, `security` and `users`. Ubuntu 22.04 is the minimum because `security` requires OpenSSH 8.7 or newer.
@@ -24,7 +28,6 @@ Notable changes to the `studiovitali.ansible` collection. Releases are tagged; v
 - `base`: `base_upgrade` and `base_upgrade_type` control the distribution upgrade.
 - `base`: `base_reboot`, `base_reboot_delay` and `base_reboot_timeout` control the reboot handler.
 - `base`: empty `base_timezone` and `base_hostname` skip those tasks.
-- Role argument specs for `base`, `security` and `users`.
 
 ### Changed
 
@@ -32,7 +35,6 @@ Notable changes to the `studiovitali.ansible` collection. Releases are tagged; v
 - `users`: removes the legacy group-wide `/etc/sudoers.d/sudo-nopasswd` drop-in on upgrade. Passwordless sudo is now granted per user instead of to everyone in the `sudo` group.
 - `security`: `PasswordAuthentication` and `KbdInteractiveAuthentication` are now variable-driven (`security_sshd_password_authentication`, `security_sshd_kbd_interactive_authentication`).
 - `security`: added `security_sshd_conf_src` to replace the drop-in template and `security_sshd_extra_options` to append additional directives.
-- `security`: the argument spec validates `security_sshd_permit_root_login`, and unquoted YAML `yes`/`no` are normalized in the drop-in.
 - `docker`: declares the `users` role dependency so accounts exist before Docker access is granted.
 - `security`: dropped the `users` role dependency, so the role can be applied on its own. Apply `users` before `security` when managing accounts and keys yourself; `common` already does this.
 - Documentation: role READMEs are the source of truth for variables, the top-level README is trimmed, and the collection description is updated.

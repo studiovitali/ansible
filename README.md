@@ -7,7 +7,7 @@ Opinionated roles for provisioning and hardening Debian and Ubuntu hosts: baseli
 | Role | Purpose |
 | --- | --- |
 | [common](roles/common/README.md) | Baseline: applies `base`, `users` and `security` |
-| [base](roles/base/README.md) | Timezone, hostname, upgrades and common packages |
+| [base](roles/base/README.md) | Timezone, hostname, package upgrades and common utilities |
 | [users](roles/users/README.md) | Declarative user accounts and SSH keys |
 | [security](roles/security/README.md) | SSH hardening |
 | [docker](roles/docker/README.md) | Docker Engine and compose plugin |

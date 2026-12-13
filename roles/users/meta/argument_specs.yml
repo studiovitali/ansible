@@ -1,0 +1,44 @@
+---
+argument_specs:
+  main:
+    short_description: Manages local accounts, groups, authorized SSH keys and optional passwordless sudo.
+    options:
+      users_accounts:
+        type: list
+        elements: dict
+        description:
+          - Accounts to manage. Each entry requires C(name) and, unless
+            C(state=absent), at least one key in C(ssh_authorized_keys).
+        options:
+          name:
+            type: str
+            required: true
+            description: Login name.
+          state:
+            type: str
+            choices: [present, absent]
+            description: Whether the account should exist.
+          groups:
+            type: list
+            elements: str
+            description: >-
+              Supplementary groups, for example C([sudo, adm]). Authoritative:
+              groups not listed are removed.
+          shell:
+            type: str
+            description: Login shell. When unset, the system default is used.
+          create_home:
+            type: bool
+            description: Create the home directory.
+          system:
+            type: bool
+            description: Create a system account.
+          ssh_authorized_keys:
+            type: list
+            elements: str
+            description: >-
+              Public keys for the account. When non-empty, the list is
+              authoritative and any other keys are removed.
+          sudo_nopasswd:
+            type: bool
+            description: Write a drop-in granting this user full passwordless sudo.
