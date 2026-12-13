@@ -1,7 +1,7 @@
 namespace: studiovitali
 name: ansible
 readme: README.md
-version: 0.3.0
+version: 0.3.1
 authors:
   - Studio Vitali
 description: >-

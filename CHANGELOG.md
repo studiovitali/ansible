@@ -4,6 +4,8 @@ Notable changes to the `studiovitali.ansible` collection. Releases are tagged; v
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-14
+
 ### Added
 
 - `docker`: role argument spec.
@@ -17,6 +19,12 @@ Notable changes to the `studiovitali.ansible` collection. Releases are tagged; v
 
 - `users`: removed the `append` entry option, since `groups` is now always authoritative.
 - `users`: removed the 0.3.0 migration shim that deleted the legacy group-wide `/etc/sudoers.d/sudo-nopasswd` drop-in. Hosts still carrying that file should remove it manually before upgrading.
+
+### Pins
+
+- Collection version: `0.3.1`.
+- ansible-core: `>=2.15.0`.
+- Collections: `ansible.posix >=1.5.4`, `community.docker >=3.0.0`, `community.general >=8.0.0`.
 
 ## [0.3.0] - 2026-12-12
 
@@ -149,7 +157,8 @@ Notable changes to the `studiovitali.ansible` collection. Releases are tagged; v
 - Collection metadata version: `0.0.1` (released as tag `v0.1.0`).
 - ansible-core: `>=2.15.0`.
 
-[Unreleased]: https://github.com/studiovitali/ansible/compare/0.3.0...HEAD
+[Unreleased]: https://github.com/studiovitali/ansible/compare/0.3.1...HEAD
+[0.3.1]: https://github.com/studiovitali/ansible/compare/0.3.0...0.3.1
 [0.3.0]: https://github.com/studiovitali/ansible/compare/0.2.0...0.3.0
 [0.2.0]: https://github.com/studiovitali/ansible/compare/0.1.4...0.2.0
 [0.1.4]: https://github.com/studiovitali/ansible/compare/0.1.3...0.1.4
