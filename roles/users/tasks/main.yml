@@ -21,7 +21,6 @@
     name: "{{ item.name }}"
     state: "{{ item.state | default('present') }}"
     groups: "{{ item.groups | default(omit) }}"
-    append: "{{ item.append | default(true) }}"
     shell: "{{ item.shell | default(omit) }}"
     create_home: "{{ item.create_home | default(true) }}"
     system: "{{ item.system | default(false) }}"
