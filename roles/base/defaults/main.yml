@@ -1,5 +1,5 @@
 ---
-base_timezone: "Europe/Zurich"
+base_timezone: "UTC"
 base_hostname: "{{ inventory_hostname }}"
 base_packages:
   - acl
@@ -12,7 +12,7 @@ base_packages:
   - unattended-upgrades
 base_extra_packages: []
 base_upgrade: true
-base_upgrade_type: dist
+base_upgrade_type: full
 base_reboot: true
 base_reboot_delay: 10
 base_reboot_timeout: 600

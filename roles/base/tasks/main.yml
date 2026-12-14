@@ -29,6 +29,6 @@
 
 - name: Check if reboot is required
   ansible.builtin.stat:
-    path: /var/run/reboot-required
+    path: /run/reboot-required
   register: base_reboot_required_file
   changed_when: false

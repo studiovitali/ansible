@@ -23,8 +23,8 @@ argument_specs:
       base_upgrade_type:
         type: str
         choices:
-          - dist
           - full
+          - dist
           - safe
         description: C(apt) upgrade mode used when C(base_upgrade) is true.
       base_reboot:
