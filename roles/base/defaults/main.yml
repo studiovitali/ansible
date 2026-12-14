@@ -8,6 +8,7 @@ base_packages:
   - sudo
   - unattended-upgrades
 base_extra_packages: []
+base_removed_packages: []
 base_upgrade: true
 base_upgrade_type: full
 base_reboot: true

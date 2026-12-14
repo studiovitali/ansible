@@ -17,6 +17,10 @@ argument_specs:
         type: list
         elements: str
         description: Packages installed in addition to C(base_packages).
+      base_removed_packages:
+        type: list
+        elements: str
+        description: Packages removed from the host. An empty list skips the task.
       base_upgrade:
         type: bool
         description: Upgrade installed packages.

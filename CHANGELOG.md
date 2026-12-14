@@ -4,6 +4,10 @@ Notable changes to the `studiovitali.ansible` collection. Releases are tagged; v
 
 ## [Unreleased]
 
+### Added
+
+- `base`: `base_removed_packages` removes packages that are no longer part of the baseline.
+
 ### Changed
 
 - `base`: `base_upgrade_type` now defaults to `full` instead of `dist`.

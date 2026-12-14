@@ -27,6 +27,13 @@
     state: present
     update_cache: true
 
+- name: Remove packages no longer in baseline
+  become: true
+  ansible.builtin.apt:
+    name: "{{ base_removed_packages }}"
+    state: absent
+  when: base_removed_packages | length > 0
+
 - name: Check if reboot is required
   ansible.builtin.stat:
     path: /run/reboot-required
