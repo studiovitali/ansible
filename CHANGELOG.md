@@ -9,6 +9,7 @@ Notable changes to the `studiovitali.ansible` collection. Releases are tagged; v
 - `base`: `base_upgrade_type` now defaults to `full` instead of `dist`.
 - `base`: `base_timezone` now defaults to `UTC` instead of `Europe/Zurich`.
 - `base`: reboot-required check uses `/run/reboot-required` instead of the legacy `/var/run` path.
+- `base`: removed `git`, `htop` and `rsync` from the default `base_packages`; add them via `base_extra_packages` if a host needs them.
 
 ## [0.3.1] - 2026-12-14
 

@@ -4,10 +4,7 @@ base_hostname: "{{ inventory_hostname }}"
 base_packages:
   - acl
   - ca-certificates
-  - git
-  - htop
   - openssh-server
-  - rsync
   - sudo
   - unattended-upgrades
 base_extra_packages: []

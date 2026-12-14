@@ -23,7 +23,7 @@ base_upgrade_type: safe
 | --- | --- |
 | `base_timezone` | `UTC` |
 | `base_hostname` | `{{ inventory_hostname }}` |
-| `base_packages` | `acl`, `ca-certificates`, `git`, `htop`, `openssh-server`, `rsync`, `sudo`, `unattended-upgrades` |
+| `base_packages` | `acl`, `ca-certificates`, `openssh-server`, `sudo`, `unattended-upgrades` |
 | `base_extra_packages` | `[]` |
 | `base_upgrade` | `true` |
 | `base_upgrade_type` | `full` (one of `full`, `dist`, `safe`) |
