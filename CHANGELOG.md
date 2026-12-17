@@ -4,12 +4,20 @@ Notable changes to the `studiovitali.ansible` collection. Releases are tagged; v
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-17
+
 ### Changed
 
 - `base`: `base_upgrade_type` now defaults to `full` instead of `dist`.
 - `base`: `base_timezone` now defaults to `UTC` instead of `Europe/Zurich`.
 - `base`: reboot-required check uses `/run/reboot-required` instead of the legacy `/var/run` path.
 - `base`: removed `git`, `htop` and `rsync` from the default `base_packages`; add them via `base_extra_packages` if a host needs them.
+
+### Pins
+
+- Collection version: `0.3.2`.
+- ansible-core: `>=2.15.0`.
+- Collections: `ansible.posix >=1.5.4`, `community.docker >=3.0.0`, `community.general >=8.0.0`.
 
 ## [0.3.1] - 2026-12-14
 
@@ -164,7 +172,8 @@ Notable changes to the `studiovitali.ansible` collection. Releases are tagged; v
 - Collection metadata version: `0.0.1` (released as tag `v0.1.0`).
 - ansible-core: `>=2.15.0`.
 
-[Unreleased]: https://github.com/studiovitali/ansible/compare/0.3.1...HEAD
+[Unreleased]: https://github.com/studiovitali/ansible/compare/0.3.2...HEAD
+[0.3.2]: https://github.com/studiovitali/ansible/compare/0.3.1...0.3.2
 [0.3.1]: https://github.com/studiovitali/ansible/compare/0.3.0...0.3.1
 [0.3.0]: https://github.com/studiovitali/ansible/compare/0.2.0...0.3.0
 [0.2.0]: https://github.com/studiovitali/ansible/compare/0.1.4...0.2.0

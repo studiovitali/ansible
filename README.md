@@ -33,7 +33,7 @@ For the usual setup, list only the top-level role:
 collections:
   - name: git+https://github.com/studiovitali/ansible.git
     type: git
-    version: 0.3.1
+    version: 0.3.2
 ```
 
 ```sh
