@@ -8,8 +8,8 @@ The `users` role runs first as a dependency, but `docker` creates no accounts:
 `docker_compose_user` must already exist, or the role fails.
 
 Docker daemon access is managed by the `users` role so there is a single source
-of truth for group membership. List `docker` in `users_groups` and in the
-`groups` of accounts that need access.
+of truth for group membership. List `docker` in `users_groups` with
+`system: true` and in the `groups` of accounts that need access.
 
 ## Variables
 

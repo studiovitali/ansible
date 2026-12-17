@@ -18,11 +18,12 @@
 
 - name: Ensure supplementary groups exist
   ansible.builtin.group:
-    name: "{{ item }}"
+    name: "{{ item.name }}"
+    system: "{{ item.system | default(false) }}"
     state: present
   loop: "{{ users_groups }}"
   loop_control:
-    label: "{{ item }}"
+    label: "{{ item.name }}"
   become: true
 
 - name: Manage user accounts

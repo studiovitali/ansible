@@ -5,11 +5,20 @@ argument_specs:
     options:
       users_groups:
         type: list
-        elements: str
+        elements: dict
         description: >-
           Supplementary groups to create before managing accounts. Use this to
           create groups referenced in C(users_accounts[].groups), for example
-          C([docker]) on Docker hosts. Other groups must already exist.
+          C(docker) on Docker hosts. Other groups must already exist.
+        options:
+          name:
+            type: str
+            required: true
+            description: Group name.
+          system:
+            type: bool
+            default: false
+            description: Create the group as a system group.
       users_accounts:
         type: list
         elements: dict
