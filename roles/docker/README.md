@@ -13,9 +13,7 @@ of truth for group membership. List `docker` in `users_groups` with
 
 ## Variables
 
-| Variable | Default |
-| --- | --- |
-| `docker_compose_dir` | `/opt/docker` |
-| `docker_compose_user` | `deployment` |
-
-An empty `docker_compose_dir` skips directory creation.
+| Variable | Default | Description |
+| --- | --- | --- |
+| `docker_compose_dir` | `/opt/docker` | Directory to create; an empty value skips creation. |
+| `docker_compose_user` | `deployment` | Existing user that owns the compose directory. |

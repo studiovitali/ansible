@@ -5,7 +5,7 @@ argument_specs:
     options:
       docker_compose_dir:
         type: str
-        description: Directory where compose projects are checked out. An empty string skips the task.
+        description: Directory to create, owned by C(docker_compose_user). An empty string skips directory creation.
       docker_compose_user:
         type: str
         description: Existing user that owns the compose directory.

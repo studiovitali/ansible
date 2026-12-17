@@ -1,6 +1,3 @@
 ---
-## directory where compose projects are checked out
 docker_compose_dir: /opt/docker
-
-## existing user that owns the compose directory
 docker_compose_user: deployment

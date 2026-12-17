@@ -40,10 +40,10 @@ users_accounts:
 
 ## Variables
 
-| Variable | Default |
-| --- | --- |
-| `users_accounts` | `[]` |
-| `users_groups` | `[]` |
+| Variable | Default | Description |
+| --- | --- | --- |
+| `users_accounts` | `[]` | Accounts to manage. |
+| `users_groups` | `[]` | Supplementary groups to create before managing accounts, referenced in `users_accounts[].groups`. All other groups must already exist. |
 
 Groups are authoritative: list every supplementary group a user needs. Groups listed in `users_groups` are created if missing; all other groups referenced by `users_accounts[].groups` must already exist. `users_groups` entries require a non-empty `name` and accept `system: true` to create a system group (default `false`). Unlisted accounts are not removed, and `state: absent` leaves the home directory in place.
 
