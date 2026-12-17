@@ -14,7 +14,7 @@ argument_specs:
           name:
             type: str
             required: true
-            description: Non-empty group name.
+            description: Group name.
           system:
             type: bool
             default: false
@@ -22,9 +22,9 @@ argument_specs:
       users_accounts:
         type: list
         elements: dict
-        description:
-          - Accounts to manage. Each entry requires C(name) and, unless
-            C(state=absent), at least one key in C(ssh_authorized_keys).
+        description: >-
+          Accounts to manage. Each entry requires C(name); provide
+          C(ssh_authorized_keys) unless C(state=absent).
         options:
           name:
             type: str

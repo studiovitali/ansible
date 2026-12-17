@@ -32,7 +32,7 @@ argument_specs:
         description: Reboot after an upgrade when the reboot-required marker exists.
       base_reboot_delay:
         type: int
-        description: Seconds to wait after the reboot before continuing.
+        description: Seconds to wait after the reboot before checking connectivity.
       base_reboot_timeout:
         type: int
         description: Seconds to wait for the host to come back.

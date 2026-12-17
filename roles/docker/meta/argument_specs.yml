@@ -8,4 +8,4 @@ argument_specs:
         description: Directory to create, owned by C(docker_compose_user). An empty string skips directory creation.
       docker_compose_user:
         type: str
-        description: Existing user that owns the compose directory.
+        description: Existing user and group that own the compose directory.

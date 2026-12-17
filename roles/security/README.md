@@ -1,6 +1,6 @@
 # security
 
-Installs the OpenSSH server and hardens SSH with a drop-in configuration:
+Ensures the OpenSSH server is installed and writes a hardening drop-in at `/etc/ssh/sshd_config.d/10-sshd-hardening.conf`:
 
 - root login is controlled by `PermitRootLogin`
 - password and keyboard-interactive authentication are disabled by default
@@ -29,7 +29,8 @@ validation. Unquoted YAML `yes`/`no` are accepted and rendered as `yes`/`no`.
 absolute path or a path inside a role's `templates/` directory.
 
 `security_sshd_extra_options` appends additional `Directive value` lines to the
-drop-in:
+drop-in. Managed directives cannot be overridden this way, since sshd uses the
+first value it reads:
 
 ```yaml
 security_sshd_extra_options:
