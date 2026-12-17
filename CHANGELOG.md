@@ -4,6 +4,10 @@ Notable changes to the `studiovitali.ansible` collection. Releases are tagged; v
 
 ## [Unreleased]
 
+### Added
+
+- `docker`: `docker_compose_dir` and `docker_compose_user` create the compose directory owned by an existing user; an empty `docker_compose_dir` skips it.
+
 ## [0.3.2] - 2026-12-17
 
 ### Changed

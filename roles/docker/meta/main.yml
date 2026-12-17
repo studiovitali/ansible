@@ -1,7 +1,7 @@
 ---
 galaxy_info:
   author: Studio Vitali
-  description: Installs Docker Engine and the compose plugin from Docker's APT repository.
+  description: Installs Docker Engine and the compose plugin from Docker's APT repository and prepares the compose directory.
   license: MIT
   min_ansible_version: "2.15"
   platforms:
