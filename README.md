@@ -24,7 +24,7 @@ For the usual setup, list only the top-level role:
     - studiovitali.ansible.common
 ```
 
-`common` applies `base`, `users` and `security` in that order. When composing roles yourself, apply `users` before `security` so keys exist before password authentication is disabled. `docker` requires `docker_compose_user` to exist already; manage Docker group access through `users` by listing `docker` in `users_groups` (with `system: true`) and `users_accounts[].groups`.
+`common` applies `base`, `users` and `security` in that order. When composing roles yourself, apply `users` before `security` so keys exist before password authentication is disabled. `docker` creates the compose directory owned by `docker_compose_user` and `docker_compose_group` (both default to `root`); set them only when existing accounts should own it. Manage Docker group access through `users` by listing `docker` in `users_groups` (with `system: true`) and `users_accounts[].groups`.
 
 ## Install
 

@@ -7,10 +7,11 @@ Notable changes to the `studiovitali.ansible` collection. Releases are tagged; v
 ### Added
 
 - `users`: `users_groups` creates supplementary groups before managing accounts. Each entry requires a non-empty `name` and accepts optional `system` (default `false`).
-- `docker`: `docker_compose_dir` and `docker_compose_user` create the compose directory owned by an existing user; an empty `docker_compose_dir` skips it.
+- `docker`: `docker_compose_dir`, `docker_compose_user` and `docker_compose_group` create the compose directory owned by an existing user and group; an empty `docker_compose_dir` skips it.
 
 ### Changed
 
+- `docker`: `docker_compose_user` and new `docker_compose_group` default to `root` instead of `deployment`, removing the implicit dependency on an existing `deployment` account.
 - `users`: removed task-level assertions; rely on role argument specs and module validation, matching the other roles.
 - `users`, `docker`: variable descriptions live in the READMEs and argument specs instead of inline comments in `defaults/main.yml`.
 - `base`, `security`, `users`, `docker`: corrected and trimmed role documentation; variable descriptions now match role behavior, including optional `groups`, `docker_compose_user` ownership and security constraints.
