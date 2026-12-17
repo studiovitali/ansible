@@ -6,7 +6,16 @@ Notable changes to the `studiovitali.ansible` collection. Releases are tagged; v
 
 ### Added
 
+- `users`: `users_groups` creates supplementary groups before managing accounts.
 - `docker`: `docker_compose_dir` and `docker_compose_user` create the compose directory owned by an existing user; an empty `docker_compose_dir` skips it.
+
+### Changed
+
+- `users`: the `users` role is now the single source of truth for Docker group access; list `docker` in `users_groups` and in `users_accounts[].groups` to grant access. This works regardless of role order and on hosts without Docker installed.
+
+### Removed
+
+- `docker`: removed `docker_users` and the task that added users to the `docker` group. Manage Docker access through `users` instead.
 
 ## [0.3.2] - 2026-12-17
 

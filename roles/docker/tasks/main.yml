@@ -39,27 +39,6 @@
         state: started
         enabled: true
 
-- name: Configure Docker group access
-  become: true
-  block:
-    - name: Verify configured Docker users exist
-      ansible.builtin.getent:
-        database: passwd
-        key: "{{ item }}"
-      loop: "{{ docker_users }}"
-      loop_control:
-        label: "{{ item }}"
-      check_mode: false
-
-    - name: Add configured users to the docker group
-      ansible.builtin.user:
-        name: "{{ item }}"
-        groups: docker
-        append: true
-      loop: "{{ docker_users }}"
-      loop_control:
-        label: "{{ item }}"
-
 - name: Ensure the compose directory exists
   ansible.builtin.file:
     path: "{{ docker_compose_dir }}"

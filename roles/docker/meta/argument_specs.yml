@@ -3,10 +3,6 @@ argument_specs:
   main:
     short_description: Installs Docker Engine and the compose plugin from Docker's APT repository and prepares the compose directory.
     options:
-      docker_users:
-        type: list
-        elements: str
-        description: Existing users allowed to access the Docker daemon.
       docker_compose_dir:
         type: str
         description: Directory where compose projects are checked out. An empty string skips the task.

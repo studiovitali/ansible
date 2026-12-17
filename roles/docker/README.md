@@ -1,18 +1,20 @@
 # docker
 
 Installs Docker Engine, the compose plugin, buildx and containerd from Docker's
-official APT repository, adds existing users to the `docker` group and creates
-the compose directory owned by an existing user.
+official APT repository and creates the compose directory owned by an existing
+user.
 
 The `users` role runs first as a dependency, but `docker` creates no accounts:
-every name in `docker_users` and `docker_compose_user` must already exist, or
-the role fails.
+`docker_compose_user` must already exist, or the role fails.
+
+Docker daemon access is managed by the `users` role so there is a single source
+of truth for group membership. List `docker` in `users_groups` and in the
+`groups` of accounts that need access.
 
 ## Variables
 
 | Variable | Default |
 | --- | --- |
-| `docker_users` | `[]` |
 | `docker_compose_dir` | `/opt/docker` |
 | `docker_compose_user` | `deployment` |
 

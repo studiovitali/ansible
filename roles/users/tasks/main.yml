@@ -16,6 +16,15 @@
   loop_control:
     label: "{{ item.name | default('unnamed') }}"
 
+- name: Ensure supplementary groups exist
+  ansible.builtin.group:
+    name: "{{ item }}"
+    state: present
+  loop: "{{ users_groups }}"
+  loop_control:
+    label: "{{ item }}"
+  become: true
+
 - name: Manage user accounts
   ansible.builtin.user:
     name: "{{ item.name }}"

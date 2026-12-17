@@ -39,7 +39,10 @@ users_accounts:
 | Variable | Default |
 | --- | --- |
 | `users_accounts` | `[]` |
+| `users_groups` | `[]` |
 
-Groups are authoritative: list every supplementary group a user needs. Groups must already exist; the role does not create them. Unlisted accounts are not removed, and `state: absent` leaves the home directory in place.
+Groups are authoritative: list every supplementary group a user needs. Groups listed in `users_groups` are created if missing; all other groups referenced by `users_accounts[].groups` must already exist. Unlisted accounts are not removed, and `state: absent` leaves the home directory in place.
+
+To grant Docker daemon access, list `docker` in `users_groups` and in the `groups` of accounts that need it. The `docker` role no longer manages membership in the `docker` group, so this works regardless of role order and on hosts where Docker is not installed.
 
 `sudo_nopasswd: true` adds `<name> ALL=(ALL) NOPASSWD: ALL` to `/etc/sudoers.d/user-nopasswd`, which grants full sudo without requiring membership in the `sudo` group. The file is rewritten each run, so a rule disappears when its entry sets `sudo_nopasswd: false` or `state: absent`, and the file is removed when no entry needs it. Keys are authoritative: for every account with a non-empty `ssh_authorized_keys` list, `authorized_key` runs with `exclusive: true`, so keys not listed are removed. Entries with no keys are skipped and their `authorized_keys` is left untouched.

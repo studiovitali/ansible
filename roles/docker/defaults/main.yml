@@ -1,7 +1,4 @@
 ---
-## existing users that should be able to talk to the Docker daemon
-docker_users: []
-
 ## directory where compose projects are checked out
 docker_compose_dir: /opt/docker
 

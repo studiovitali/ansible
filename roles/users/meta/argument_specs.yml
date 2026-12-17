@@ -3,6 +3,13 @@ argument_specs:
   main:
     short_description: Manages local accounts, groups, authorized SSH keys and optional passwordless sudo.
     options:
+      users_groups:
+        type: list
+        elements: str
+        description: >-
+          Supplementary groups to create before managing accounts. Use this to
+          create groups referenced in C(users_accounts[].groups), for example
+          C([docker]) on Docker hosts. Other groups must already exist.
       users_accounts:
         type: list
         elements: dict
