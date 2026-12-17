@@ -14,7 +14,7 @@ argument_specs:
           name:
             type: str
             required: true
-            description: Group name.
+            description: Non-empty group name.
           system:
             type: bool
             default: false

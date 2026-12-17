@@ -16,6 +16,19 @@
   loop_control:
     label: "{{ item.name | default('unnamed') }}"
 
+- name: Validate supplementary group definitions
+  ansible.builtin.assert:
+    that:
+      - item.name is string
+      - item.name | trim | length > 0
+    fail_msg: >-
+      Invalid users_groups entry: {{ item | to_json }}.
+      Each entry needs a non-empty name.
+    quiet: true
+  loop: "{{ users_groups }}"
+  loop_control:
+    label: "{{ item.name | default('unnamed') }}"
+
 - name: Ensure supplementary groups exist
   ansible.builtin.group:
     name: "{{ item.name }}"

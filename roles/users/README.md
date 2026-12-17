@@ -45,7 +45,7 @@ users_accounts:
 | `users_accounts` | `[]` |
 | `users_groups` | `[]` |
 
-Groups are authoritative: list every supplementary group a user needs. Groups listed in `users_groups` are created if missing; all other groups referenced by `users_accounts[].groups` must already exist. `users_groups` entries require `name` and accept `system: true` to create a system group (default `false`). Unlisted accounts are not removed, and `state: absent` leaves the home directory in place.
+Groups are authoritative: list every supplementary group a user needs. Groups listed in `users_groups` are created if missing; all other groups referenced by `users_accounts[].groups` must already exist. `users_groups` entries require a non-empty `name` and accept `system: true` to create a system group (default `false`). Unlisted accounts are not removed, and `state: absent` leaves the home directory in place.
 
 To grant Docker daemon access, list `docker` in `users_groups` with `system: true` and in the `groups` of accounts that need it. The `docker` role no longer manages membership in the `docker` group, so this works regardless of role order and on hosts where Docker is not installed.
 
