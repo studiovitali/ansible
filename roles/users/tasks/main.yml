@@ -1,26 +1,4 @@
 ---
-- name: Validate user account definitions
-  ansible.builtin.assert:
-    that:
-      - item.name | trim | length > 0
-      - item.state | default('present') == 'absent' or
-        item.ssh_authorized_keys | default([]) | length > 0
-    fail_msg: "Invalid users_accounts entry: {{ item | to_json }}"
-    quiet: true
-  loop: "{{ users_accounts }}"
-  loop_control:
-    label: "{{ item.name | default('unnamed') }}"
-
-- name: Validate supplementary group definitions
-  ansible.builtin.assert:
-    that:
-      - item.name | trim | length > 0
-    fail_msg: "Invalid users_groups entry: {{ item | to_json }}"
-    quiet: true
-  loop: "{{ users_groups }}"
-  loop_control:
-    label: "{{ item.name | default('unnamed') }}"
-
 - name: Ensure supplementary groups exist
   ansible.builtin.group:
     name: "{{ item.name }}"

@@ -11,6 +11,7 @@ Notable changes to the `studiovitali.ansible` collection. Releases are tagged; v
 
 ### Changed
 
+- `users`: removed task-level assertions; rely on role argument specs and module validation, matching the other roles.
 - `users`: the `users` role is now the single source of truth for Docker group access; list `docker` in `users_groups` (with `system: true`) and in `users_accounts[].groups` to grant access. This works regardless of role order and on hosts without Docker installed.
 
 ### Removed
